@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LFG</title>
+<meta name="claude:search" content="A personal interview preparation guide with tabbed stories, scripts and glanceable bullet outlines. Each story opens into collapsible sections, with company tabs for role-specific prep. Portrait layout meant to sit beside a video call.">
 <style>
 :root{--bg:#fbfaf7;--fg:#1c2230;--mut:#5d6575;--ac:#1F3864;--cd:#eef1f7;--bd:#cfd6e3;--hl:#ffe9a8;--hf:#4a3a00;--mk:#d3e2ff;
---c0:#eaf5ec;--c0b:#c3dcc8;--c1:#e2f3e5;--c1b:#9fd0a8;--c2:#edf3d3;--c2b:#c1d27f;--c3:#daf0ea;--c3b:#8fcbbb}
+--c0:#eaf5ec;--c0b:#c3dcc8;--c1:#e2f3e5;--c1b:#9fd0a8;--c2:#edf3d3;--c2b:#c1d27f;--c3:#daf0ea;--c3b:#8fcbbb;--c4:#f0ebfa;--c4b:#c9bbe8}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--fg:#e9ecf3;--mut:#9ca5b6;--ac:#9db8f2;--cd:#1a2030;--bd:#2d364d;--hl:#4d3f10;--hf:#ffe9a8;--mk:#24375f;
---c0:#16261b;--c0b:#2c4634;--c1:#16301f;--c1b:#2f6a40;--c2:#262d12;--c2b:#566a1f;--c3:#112b26;--c3b:#27665a}}
+--c0:#16261b;--c0b:#2c4634;--c1:#16301f;--c1b:#2f6a40;--c2:#262d12;--c2b:#566a1f;--c3:#112b26;--c3b:#27665a;--c4:#211b33;--c4b:#4a3d73}}
+:root[data-theme="dark"]{--bg:#11141b;--fg:#e9ecf3;--mut:#9ca5b6;--ac:#9db8f2;--cd:#1a2030;--bd:#2d364d;--hl:#4d3f10;--hf:#ffe9a8;--mk:#24375f;
+--c0:#16261b;--c0b:#2c4634;--c1:#16301f;--c1b:#2f6a40;--c2:#262d12;--c2b:#566a1f;--c3:#112b26;--c3b:#27665a;--c4:#211b33;--c4b:#4a3d73}
 .c0{--cd:var(--c0);--bd:var(--c0b)}
 .c1{--cd:var(--c1);--bd:var(--c1b)}
 .c2{--cd:var(--c2);--bd:var(--c2b)}
 .c3{--cd:var(--c3);--bd:var(--c3b)}
+.c4{--cd:var(--c4);--bd:var(--c4b)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--fg);font:16px/1.5 Calibri,"Segoe UI",system-ui,sans-serif}
@@ -39,9 +43,13 @@ p{margin:0 0 10px}
 table{width:100%;border-collapse:collapse}
 td{padding:7px 4px;border-bottom:1px solid var(--bd);vertical-align:top}
 td:first-child{width:42%;color:var(--mut)}
+a{color:var(--ac)}
 .cf{padding:0 3px;border-radius:3px;background:var(--hl);color:var(--hf)}
 mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-weight:600}
 .go{padding:0;border:0;background:none;color:var(--ac);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.arct{display:block;margin:18px 0 0;padding:6px 10px;border:1px dashed var(--bd);border-radius:8px;background:transparent;color:var(--mut);font:inherit;font-size:13px;cursor:pointer}
+.arcl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.arcl .go{font-size:16px;text-align:left}
 .bar{position:fixed;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);right:2px;z-index:20;width:6px;border-radius:3px;background:var(--bd);opacity:.7;pointer-events:none}
 .bar div{width:100%;border-radius:3px;background:var(--ac)}
 [hidden]{display:none!important}
@@ -50,13 +58,14 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <body>
 <main>
 <header>
-<nav class="row"><button class="tab" data-t="intro" aria-label="Intro">Int</button><button class="tab" data-t="why" aria-label="Why role">Why</button><button class="tab" data-t="gap" aria-label="Gaps">Gap</button><button class="tab" data-t="ninety" aria-label="First 90 days">90</button><button class="tab" data-t="mistake" aria-label="Mistakes">Mis</button><button class="tab" data-t="questions" aria-label="Questions">Qs</button><button class="tab" data-t="terms" aria-label="Terms">Terms</button><button class="tab" data-t="lp" aria-label="Principles">Ps</button><button class="tab" data-t="rules" aria-label="Rules">Rs</button><button class="tab" data-t="numbers" aria-label="Numbers">Ns</button><button class="tab" data-t="open" aria-label="Map and open items">Open</button></nav>
-<nav class="row"><button class="tab c1" data-t="vdc">VDC</button><button class="tab c1" data-t="vdce">VDCE</button><button class="tab c1" data-t="hiring">Hiring</button><button class="tab c1" data-t="sales">Sales</button><button class="tab c1" data-t="hubs">Hubs</button><button class="tab c1" data-t="partner">Partner</button><button class="tab c2" data-t="telco">Telco</button><button class="tab c2" data-t="scale">Scale</button><button class="tab c2" data-t="superman">SuperMan</button><button class="tab c3" data-t="leads">Leads</button></nav>
+<nav class="row"><button class="tab" data-t="intro" aria-label="Intro">Int</button><button class="tab" data-t="gap" aria-label="Since December">Gap</button><button class="tab" data-t="mistake" aria-label="Mistakes">Mis</button><button class="tab" data-t="rules" aria-label="Rules">Rs</button><button class="tab" data-t="numbers" aria-label="Numbers">Ns</button><button class="tab" data-t="open" aria-label="Map and open items">Open</button></nav>
+<nav class="row"><button class="tab c1" data-t="vdc">VDC</button><button class="tab c1" data-t="vdce">VDCE</button><button class="tab c1" data-t="hiring">Hiring</button><button class="tab c1" data-t="sales">Sales</button><button class="tab c1" data-t="enable">Enable</button><button class="tab c1" data-t="score">Score</button><button class="tab c1" data-t="hubs">Hubs</button><button class="tab c1" data-t="partner">Partner</button><button class="tab c2" data-t="telco">Telco</button><button class="tab c2" data-t="scale">Scale</button><button class="tab c2" data-t="superman">SuperMan</button><button class="tab c3" data-t="leads">Leads</button></nav>
+<nav class="row" id="corow"><button class="tab c4" data-t="cohere" data-co="1" data-arc="0">Cohere</button><button class="tab c4" data-t="aws" data-co="1" data-arc="1">AWS</button><button class="tab c4" data-t="arc" aria-label="Archived companies" id="arctab">Arc</button></nav>
 </header>
 
 <section class="p" id="intro" hidden>
-<p class="hook">I’ve always been the bridge. This role is the bridge between partners and AWS. About 50 seconds, then stop.</p>
-<p class="lp">Who, Career, Proof, Hook, Bridge. Leave the open loop hanging and let her pick it up.</p>
+<p class="hook">I’ve always been the bridge. Close with the company tab’s Bridge line. About 50 seconds, then stop.</p>
+<p class="lp">Who, Career, Proof, Hook, Bridge. Leave the open loop hanging and let them pick it up.</p>
 <details><summary>Glanceable</summary><div><ul>
 <li><b>Who</b>: Erwin, over 25 years, agent to head of operations for the region</li>
 <li><b>Career</b>: enabling teams to serve customers, dashboards, consistent process, monitoring</li>
@@ -64,53 +73,28 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <li><b>Proof</b>: Cisco, 10 → 3 hubs, zero breaches, sales kept running</li>
 <li><b>Hook</b>: one decision nearly went the other way</li>
 <li><b>Bridge</b>: teams serving customers ↔ client expecting numbers, value of the middle</li>
-<li>This role: bridge between partners and AWS</li></ul></div></details>
+<li>This role: company tab, Bridge</li></ul></div></details>
 <details><summary>Script</summary><div>
 <p>My name is Erwin, and I’ve been in this industry for over 25 years. I started as an agent and worked my way up to head of operations for the region.</p>
 <p>Along the way, I built a career on <mark>enabling teams to serve customers better</mark>. Useful dashboards, consistent processes, and monitoring progress. None of it came easily. I made <mark>a lot of mistakes</mark>, and those mistakes shaped my leadership. They taught me how to move the numbers, manage stakeholders, and help people actually enjoy their work.</p>
 <p>The most recent example is at Cisco, where I took <mark>ten sites across APJC down to three hubs</mark> with zero SLA breaches, while sales kept running. One decision there nearly went the other way, and I’m happy to share it.</p>
-<p>One thing has stayed the same throughout. <mark>I’ve always been the bridge</mark> between the teams serving customers and the client expecting the numbers, and I’ve learned the value of standing in that middle. That’s what this role is, <mark>the bridge between our partners and AWS</mark>.</p></div></details>
+<p>One thing has stayed the same throughout. <mark>I’ve always been the bridge</mark> between the teams serving customers and the client expecting the numbers, and I’ve learned the value of standing in that middle.</p>
+<p class="lp">Then the company’s Bridge line.</p></div></details>
 <details><summary>Be ready</summary><div><ul>
 <li>Which region: Southeast Asia, at Teleperformance</li>
-<li>Tell me about a mistake: Mis, Mistake 1</li>
-<li>Closest to partner work: Partner tab, open with the Gap line</li></ul></div></details>
-<details><summary>If she bites, the decision</summary><div>
+<li>Tell me about a mistake: Mis, Mistake 1</li></ul></div></details>
+<details><summary>If they bite, the decision</summary><div>
 <ul><li>Vendor wanted own sites, higher charge, more control</li>
 <li>Chose Cisco sites</li>
 <li>Sellers feel Cisco, not a vendor somewhere remote</li>
 <li>Close to experts, ask anyone, learn informally</li>
-<li>Sales, marketing, engineering, leadership, every day</li>
-<li>Same for partners, close to AWS</li></ul>
-<p style="margin-top:8px">After the RFP, the vendor wanted to run the hubs in their own sites. That meant <mark>a higher charge, and much more control on their side</mark>. I chose Cisco sites. I wanted our sellers to <mark>feel they were Cisco</mark>, not a vendor in a remote place who never sees Cisco teams at work. In our sites they sat close to the experts. They could ask sales, marketing and engineering anything, pick things up in informal conversations, and see leadership every day. That’s what the customer ends up hearing on the call. It’s the same thing I’d want for partners here, <mark>to feel close to AWS</mark>.</p>
-<p class="lp">Customer Obsession, Insist on the Highest Standards</p></div></details>
-</section>
-
-<section class="p" id="why" hidden>
-<p class="hook">My career is getting results through people I don’t own. This role is exactly that, with partners.</p>
-<p class="lp">Learn and Be Curious, Hire and Develop the Best, Dive Deep, Ownership</p>
-<details><summary>Glanceable</summary><div><ul>
-<li>Why AWS: Cisco win and loss reviews, offer, breadth, reliability, watched from the other side</li>
-<li>Fit: my journey is people who sell, process, incentives, pipeline, weekly coaching</li>
-<li>Through people I don’t own: clients at TP, vendors, AMs, reseller partners at Cisco</li>
-<li>Mistakes I’ve seen: slacking, inconsistent monitoring, assuming the top performer is fine</li>
-<li>Mine: a top performer I checked on less left, same role</li>
-<li>Close: rhythm catches it early, partners more efficient and effective</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> My career has been about <mark>getting results through people I don’t own</mark>, and this role is exactly that.</p>
-<p>At Cisco, in our how-we-win, how-we-lost reviews, AWS kept coming up for the strength of its offer, its breadth, and its <mark>reputation for reliability</mark>. I watched that from the other side.</p>
-<p>My whole career has been about people who sell. I’ve built the processes they work from, designed how they’re incentivised, prepared their pipeline, and coached them every week. And mostly through people I don’t own. Clients at Teleperformance, and vendors, account managers and reseller partners at Cisco.</p>
-<p>I’ve also seen where it goes wrong. Slacking that goes unnoticed. Monitoring that isn’t consistent. And <mark>assuming the top performer is fine</mark>. I learned that last one first-hand. I build the rhythm now to catch those early, and I’d bring that to partners here, so they sell more efficiently and effectively.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Formal partner role: no, see Gap, then Partner</li>
-<li>The top performer: full story under Mis, Mistake 2, employer only if asked</li>
-<li>If time is short: cut the win and loss line, keep the mistakes line</li></ul></div></details>
+<li>Sales, marketing, engineering, leadership, every day</li></ul>
+<p style="margin-top:8px">After the RFP, the vendor wanted to run the hubs in their own sites. That meant <mark>a higher charge, and much more control on their side</mark>. I chose Cisco sites. I wanted our sellers to <mark>feel they were Cisco</mark>, not a vendor in a remote place who never sees Cisco teams at work. In our sites they sat close to the experts. They could ask sales, marketing and engineering anything, pick things up in informal conversations, and see leadership every day. That’s what the customer ends up hearing on the call.</p></div></details>
 </section>
 
 <section class="p" id="gap" hidden>
-<div class="sub"><button class="stab" data-s="gapdec">Since Dec</button><button class="stab" data-s="gappartner">No partner title</button><button class="stab" data-s="gapramp">Ramp-up</button></div>
-<p class="lp hint">Pick one above. Say it plainly once, then move forward. No apology.</p>
-<div class="sp" id="gapdec" hidden>
 <p class="hook">Chose time with my 93-year-old father, got certified, kept building. Ready now. About 20 seconds.</p>
+<p class="lp">Say it plainly once, then move forward. No apology.</p>
 <details><summary>Glanceable</summary><div><ul>
 <li>Contract ended Dec, chose time with my father in the Philippines, he’s 93</li>
 <li>Certified caregiver, advanced caregiver for kids with special needs, community</li>
@@ -120,45 +104,8 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <details><summary>Script</summary><div>
 <p>My contract ended in December, and I <mark>chose to spend real time with my father</mark> in the Philippines. He’s 93. While I was there I got certified as a caregiver, and as an <mark>advanced caregiver for kids with special needs</mark>, and helped in the community. I also learned to program and built a few of my own tools, and took a few AI courses on LinkedIn Learning. <mark>I’m ready to get back to it</mark>, and this is the role I want.</p></div></details>
 <details><summary>Be ready</summary><div><ul>
-<li>AI: courses and my own tools only, nothing more</li>
-<li>Weekday mornings in Singapore with my wife: only if she is clearly being casual</li></ul></div></details>
-</div>
-<div class="sp" id="gappartner" hidden>
-<p class="hook">No partner title, but I’ve done the work underneath it.</p>
-<details><summary>Glanceable</summary><div><ul>
-<li>No partner title, no AWS motions (co-sell, Marketplace)</li>
-<li>The work underneath: BDRs passed SMB deals straight to resellers</li>
-<li>I onboarded them, showed how leads were gathered, small but quality</li>
-<li>Their feedback: deals too small, Cisco opened larger deals under a set amount</li>
-<li>Vendors across APJC I didn’t employ, QBR and MBR rhythm</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p>I haven’t held a partner or channel title, and I haven’t run AWS motions like co-sell or Marketplace. What I have done is <mark>the work underneath them</mark>. At Cisco, my BDRs handed SMB deals straight to reseller partners. I onboarded those partners and walked them through how our leads were gathered, so they’d trust that <mark>a small lead was still a quality lead</mark>. When they told us the deals were too small, <mark>that feedback was the reason Cisco opened up larger deals</mark>, under a set amount, to them. I also ran vendors across APJC that I didn’t employ, through the same QBR and MBR rhythm this role runs on.</p></div></details>
-<p class="lp">Fuller story on the Partner tab.</p>
-</div>
-<div class="sp" id="gapramp" hidden>
-<p class="hook">Right after the gap line, or when she asks how I’d start.</p>
-<details><summary>Glanceable</summary><div><ul>
-<li>Ramp-up is the AWS side, programs, how co-sell is credited</li>
-<li>Short</li>
-<li>Sit with my PSMs, PDMs and top Philippine partners first</li>
-<li>Listen before changing anything</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p>Where I’d need to ramp up is the AWS side, the partner programs and how co-sell is credited. I’d expect that to be <mark>short</mark>. I’d start by sitting with the Partner Sales and Development Managers and the top partners in the Philippines, and I’d <mark>listen before changing anything</mark>.</p></div></details>
-</div>
-</section>
-
-<section class="p" id="ninety" hidden>
-<p class="hook">Listen, one view, then a rhythm. Change very little until I’ve seen it all.</p>
-<p class="lp">Learn and Be Curious, Dive Deep, Earn Trust</p>
-<details><summary>Glanceable</summary><div><ul>
-<li>Bridge: no partner business, worked with resellers through my BDRs</li>
-<li>Gave them feedback, took theirs into my MBRs with country heads and BU leads</li>
-<li><b>30</b>: listen. PSMs, PDMs, AWS account teams, top partners</li>
-<li><b>60</b>: one view. Pipeline by motion, where deals move and stall</li>
-<li><b>90</b>: rhythm. Weekly with my team, MBR and QBR with partners, short list of partners to back first</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p>I haven’t run a partner business, but I’ve worked with partners through my BDRs at Cisco. I gave our resellers feedback, took theirs, and brought it into my MBRs with country heads and business unit leads. So I’d start the same way, <mark>by listening</mark>.</p>
-<p>In the first month, I’d sit with my Partner Sales and Development Managers, the AWS account teams, and the top partners in the Philippines. By the second month, I’d have <mark>one view of the pipeline by motion</mark>, showing where deals move and where they stall. By the third, <mark>a rhythm</mark>. Weekly with my team, MBRs and QBRs with partners, and a short list of partners to back first. I’d change very little until I’d seen it all.</p></div></details>
+<li>AI: courses and my own tools, see the company tab if the role is AI-heavy</li>
+<li>Weekday mornings in Singapore with my wife: only if they are clearly being casual</li></ul></div></details>
 </section>
 
 <section class="p" id="mistake" hidden>
@@ -166,7 +113,6 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <p class="lp hint">Pick a story above.</p>
 <div class="sp" id="mistake1" hidden>
 <p class="hook">A convenient decision cost me the client’s trust. I have never left a client out of a decision since.</p>
-<p class="lp">Ownership, Earn Trust, Learn and Be Curious, Have Backbone</p>
 <details><summary>Glanceable</summary><div><ul>
 <li><b>Situation</b>: new to country, dotted line to the operations director</li>
 <li>Her call: target above contract as a buffer, tell client later</li>
@@ -195,7 +141,6 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 </div>
 <div class="sp" id="mistake2" hidden>
 <p class="hook">A top performer I checked on less because she always exceeded target left for a competitor. I now check on my best as often as anyone.</p>
-<p class="lp">Ownership, Learn and Be Curious, Hire and Develop the Best</p>
 <details><summary>Glanceable</summary><div><ul>
 <li><b>Situation</b>: top performer, exceeded target every time, applauded for it</li>
 <li><b>Task</b>: keep my best seller engaged and growing</li>
@@ -219,18 +164,764 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 </div>
 </section>
 
-<section class="p" id="questions" hidden>
-<p class="hook">Hold them to the end. Pick two or three, skip anything she already answered.</p>
-<details open><summary>For Sascha</summary><div><ul>
-<li>Which partners matter most in the Philippines right now, and where is the biggest gap?</li>
-<li>What would a great first year look like for the person in this role?</li>
-<li>How is partner performance measured in the country today, and what would you change?</li>
-<li>What makes someone struggle in this role?</li>
-<li>What is the next step after today, and the timeline?</li></ul></div></details>
+<section class="p" id="rules" hidden>
+<details><summary>Rules</summary><div><ul>
+<li>Say I, not we</li><li>Start with the conclusion</li><li>STAR every story, unless they steer away</li><li>Answer the actual question, skip the story if it does not fit</li><li>Be honest about what you remember</li><li>Frame impact around the customer</li><li>Hold your questions for the end</li>
+<li><mark>Blue</mark> in a script means lean on that phrase. <span class="cf">Yellow</span> means confirm before saying it</li></ul></div></details>
+<details><summary>Do not say</summary><div><ul>
+<li>That you built the VDC from scratch. Say you shaped it and led the APJC rollout</li>
+<li>That you held a partner or channel role, managed partners, or allocated leads to them. Say BDRs handed SMB deals to reseller partners, bigger deals went to Cisco AMs</li>
+<li>That digital-intent conversion improved. Say you cut the volume and moved agent time to warm leads</li>
+<li>That your Telco director left. Mention taking over Indonesia operations only if asked</li>
+<li>Unexplained acronyms like QD or QSO. Say qualified demand and qualified opportunity</li>
+<li>That you led the sellers throughout. Say you ran them directly through the early launch, then a regional manager took over as it scaled</li>
+<li>A deal size for the first Vietnam sale. Say it closed within the first week or two of launch</li>
+<li>That you created BANT, ANUM or MEDDPICC. Say you studied each, introduced it and made sure sellers applied it</li>
+<li>Anything about AI beyond courses, your own tools and your own workflows. Never AI or ML engineering</li>
+<li>A company’s terms as if you ran them. Use them only to follow the interviewer</li>
+<li>Your last salary. Ask for their range, then give yours</li></ul></div></details>
 </section>
 
-<section class="p" id="terms" hidden>
-<p class="hook">Know them to follow her. Don’t use them as if I ran them. If she uses one differently, ask.</p>
+<section class="p" id="numbers" hidden>
+<details><summary>Key figures</summary><div><table>
+<tr><td>Lead response</td><td>35% to 100% inside the set windows, within 6 months of rollout</td></tr>
+<tr><td>Accepted as real opportunity</td><td>About 40% to 73%, target was 60%. Say qualified opportunity in plain words</td></tr>
+<tr><td>Qualified Demand</td><td>19% higher than the year before</td></tr>
+<tr><td>Response windows</td><td>15 minutes, 1 day, 3 business days by lead type</td></tr>
+<tr><td>Hub consolidation</td><td>10 sites to 3 hubs (China, India, Singapore), one vendor, RFP to 12, 3 months to select plus 3 to launch, zero SLA breaches</td></tr>
+<tr><td>Sales teams</td><td>SDR team 10 to 15, BDR team about 10, quarterly pipeline up to USD 50M. Qualified demand to sales 73% average, 79% peak, hold the peak unless asked</td></tr>
+<tr><td>Methodology</td><td>SPIN (vendor) → BANT → ANUM → MEDDPICC once sellers moved in-house, APJC only</td></tr>
+<tr><td>Telco SLAs</td><td>90% answered, 5% abandoned max, 80% in 20 seconds</td></tr>
+<tr><td>Telco team</td><td>50 to 300 people, plus a new site built</td></tr>
+<tr><td>Teleperformance</td><td>$27M TCV, full P&amp;L, 300 to 1,500 FTEs, four new sites</td></tr>
+<tr><td>SuperMan</td><td>Most supervisors became assistant managers and managers, one is a director today</td></tr>
+<tr><td>Insurance lead redesign</td><td>New business 11% to 13%, lead burn around 90% to under 1% within two months, team of 50</td></tr>
+<tr><td>Lead burn</td><td>Leads not contacted within 3 days</td></tr>
+</table></div></details>
+</section>
+
+<section class="p" id="open" hidden>
+<p class="hook">Tap a story name to jump to it. Company-specific questions sit in each company’s Map.</p>
+<details><summary>Question map</summary><div><table>
+<tr><td>Results from people who don’t report to you</td><td><button class="go" data-go="telco">Telco</button>, <button class="go" data-go="vdc">VDC</button></td></tr>
+<tr><td>Forecast, and a miss</td><td><button class="go" data-go="sales">Sales</button></td></tr>
+<tr><td>Training, onboarding, enablement</td><td><button class="go" data-go="enable">Enable</button>, <button class="go" data-go="superman">SuperMan</button></td></tr>
+<tr><td>Developing managers</td><td><button class="go" data-go="superman">SuperMan</button>, <button class="go" data-go="mistake" data-sub="mistake2">Mistake 2</button></td></tr>
+<tr><td>Disagreed with leadership</td><td><button class="go" data-go="mistake" data-sub="mistake1">Mistake 1</button></td></tr>
+<tr><td>Problem with several solutions</td><td><button class="go" data-go="hubs">Hubs</button></td></tr>
+<tr><td>Risk, mistake or failure</td><td><button class="go" data-go="mistake" data-sub="mistake1">Mistake 1</button></td></tr>
+<tr><td>Took the lead on a project</td><td><button class="go" data-go="vdc">VDC</button></td></tr>
+<tr><td>Motivate a group, collaboration</td><td><button class="go" data-go="telco">Telco</button>, <button class="go" data-go="vdc">VDC</button></td></tr>
+<tr><td>Data to change direction</td><td><button class="go" data-go="vdc">VDC</button>, <button class="go" data-go="vdce">VDCE</button></td></tr>
+<tr><td>Customer focus, high standards</td><td><button class="go" data-go="intro">Intro decision</button>, <button class="go" data-go="hubs">Hubs</button></td></tr>
+<tr><td>Hiring judgment</td><td><button class="go" data-go="hiring">Hiring</button></td></tr>
+<tr><td>Data or AI to prioritise work</td><td><button class="go" data-go="score">Score</button></td></tr>
+<tr><td>Time since December</td><td><button class="go" data-go="gap">Gap</button></td></tr>
+</table></div></details>
+<details><summary>Still open</summary><div><ul>
+<li><span class="cf">Mistake 2</span>, decide which role and when</li>
+<li>Scale and Leads, drafted from the CV, add your own detail later</li>
+</ul></div></details>
+</section>
+
+<section class="p c1" id="vdc" hidden>
+<p class="hook">Thousands of unworked leads became a tiered process. Response went 35% to 100%, accepted opportunities about 40% to 73% against a 60% target.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: thousands of leads, unworkable, lost on first call, Marketing complaining</li>
+<li>Easy route with my director: cut people, so much waste</li>
+<li><b>Task</b>: get every lead worked and stop losing customers on the first call</li>
+<li><b>Action</b><ul>
+<li>Dug in: the problem was the leads, not headcount</li>
+<li>Raised to director, same pattern in other regions</li>
+<li>Analytics swimlanes, my regional evidence, filter in the middle</li>
+<li>Mine: window approach, handover rules, channel mix with EMEA and AMER</li>
+<li>Rollout across APJC, heads and country leaders, extra work for them</li>
+<li>15 min to 3 days by lead type, call, email, SMS</li></ul></li>
+<li><b>Result</b>: 100% in 6 months, about 40% to 73%, complaints stopped</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I turned thousands of unworked leads into a tiered process. Response went <mark>from 35% to 100%</mark> inside the set windows, and leads accepted as real opportunities went <mark>from about 40% to 73%</mark>, against a target of 60%.</p>
+<p><b>Situation.</b> At Cisco APJC my team was handed thousands of leads from Marketing that couldn’t all be worked. We were losing customers on the first call, and Marketing kept saying leads weren’t handled. <mark>The easy route</mark>, when I discussed it with my director, <mark>was to cut people</mark>, because there was so much waste in resources.</p>
+<p><b>Task.</b> I needed every lead worked and no more customers lost on that first call.</p>
+<p><b>Action.</b> When we dug into the issues, <mark>the problem was the leads, not the headcount</mark>. My director found the same pattern in other regions. I gave Analytics the regional evidence, they identified the lead swimlanes, and I pushed for a filter in the middle.</p>
+<p>My part was the response-window approach, with Analytics setting the time values, the handover rules, and the channel mix, which I built with my EMEA and AMER counterparts. Then I shaped and led the APJC rollout, talking to business heads and country leaders first because it added work for them. Windows ran from 15 minutes to three business days by lead type, using calls, email, and SMS.</p>
+<p><b>Result.</b> Within six months every lead was worked inside its window, accepted opportunities went from about 40% to 73%, and Marketing stopped complaining.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Data to change direction: open with the easy route, cut people, then what the data showed</li>
+<li>Collaboration: the channel mix workshop with EMEA and AMER</li></ul></div></details>
+</section>
+
+<section class="p c1" id="vdce" hidden>
+<p class="hook">I defined what every lead had to carry before handover, then ran a monthly review showing how campaigns actually converted.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: no checklist, manual handoffs</li>
+<li><b>Task</b>: make handoffs consistent and show Marketing what actually converts</li>
+<li><b>Action</b><ul>
+<li>Standards: date (sets priority), source, history, size, target market, what the customer saw</li>
+<li>Ticket flow with completion commitments</li>
+<li>Monthly heads review, conversion not impressions, budget can move before quarter end</li>
+<li>Wake-up: digital-intent leads not converting</li>
+<li>Cut volume, agents to warm leads, clearer vendor briefs, event changes</li></ul></li>
+<li><b>Result</b>: Qualified Demand up 19%</li>
+<li>Lesson: reduce waste</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I defined what every lead had to carry before Marketing handed it over, then set up a monthly review that showed Marketing <mark>how their campaigns actually converted</mark>.</p>
+<p><b>Situation.</b> After the VDC went live there was still no clear checklist of what to submit or where to send it, so handoffs were manual.</p>
+<p><b>Task.</b> I needed to make the handoffs consistent and show Marketing what actually converted.</p>
+<p><b>Action.</b> I set standards for what Marketing had to capture during the event, such as when the lead was gathered, where it came from, its history, and what the customer had seen. I built a ticket process with completion commitments.</p>
+<p>I also ran a monthly review with the heads, showing <mark>conversion instead of engagements and impressions</mark>. It showed digital-intent leads, like event business cards and freebie sign-ups, weren’t converting however we reached them. We cut how many we pursued, moved agent time to warm leads, briefed vendors more clearly, and changed how events collected contacts.</p>
+<p><b>Result.</b> In the year I remember best, <mark>Qualified Demand was 19% higher</mark> than the year before. What I took away is to reduce waste so effort goes where it matters.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>The cut: not mine alone, budgets moved, consistent figures were their reference, contract agents became permanent</li>
+<li>The cost: lower but better volume, new problem is better warm engagements</li></ul></div></details>
+</section>
+
+<section class="p c1" id="hiring" hidden>
+<p class="hook">I opened a sales-only hiring requirement to anyone who could express themselves on the phone, and a seller with a hospitality background closed the first deal in Vietnam within the first week or two.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: Singapore sales team, ASEAN, NZ, JP, KR, initial VDC launch</li>
+<li>Constraint: vendor wanted sales-only, premium showcase, good intent, visa issues for Vietnamese locals</li>
+<li><b>Task</b>: staff the new team with strong sellers</li>
+<li><b>Action</b><ul>
+<li>Weeks with no candidate, I opened the criteria, sales experience optional, phone interview expression</li>
+<li>Why she fit: hospitality, many campaigns, captures attention, right questions, does not rush</li>
+<li>Teach technique and tracking later</li></ul></li>
+<li><b>Result</b>: first Vietnam deal, week one or two</li>
+<li>Ripple: vendor opened up, wider pool</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I opened a sales-only hiring requirement to anyone who could express themselves well on a phone interview, and a seller with a hospitality background <mark>closed the first deal in Vietnam</mark> within the first week or two of launch.</p>
+<p><b>Situation.</b> When we launched the VDC, the first sales team sat in Singapore and covered ASEAN, New Zealand, Japan and Korea. The vendor required sales experience for every seller. They had good intent, but they had a real recruiting problem, including visa issues for Vietnamese candidates working in Singapore.</p>
+<p><b>Task.</b> I needed to staff the new team with strong sellers.</p>
+<p><b>Action.</b> After weeks without a good candidate, I offered to open the criteria. <mark>Sales experience became optional.</mark> What mattered was whether someone could express themselves on a phone interview.</p>
+<p>That is how I ended up with a Vietnamese seller with a hospitality background. She had handled different campaigns and knew how to capture a customer’s attention. Sales technique and tracking could be taught later. She asked the right questions and did not rush, which the ASEAN market needs.</p>
+<p><b>Result.</b> She closed the first deal in Vietnam within the first week or two of launch. After that, <mark>the vendor was open to different backgrounds</mark>, and we got a wider pool and people with different exposures to learn from.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Deal size: <span class="cf">not remembered, do not quote one</span></li>
+<li>Why it matters here: I challenged a vendor’s requirement respectfully, offered a fix, and they changed how they hired</li></ul></div></details>
+</section>
+
+<section class="p c1" id="sales" hidden>
+<p class="hook">I ran the sellers directly through the early launch, set quota and forecast every quarter, and qualified demand to sales averaged 73%.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: ran sellers directly through the early launch, regional manager took over at scale</li>
+<li>SDR: level 1, 10 to 15, cleaned VDC leads, first contact, right channel</li>
+<li>BDR: about 10, validated leads, close. SMB deals to SMB resellers, bigger deals to Cisco AMs</li>
+<li>Pipeline: quarterly, up to USD 50M</li>
+<li><b>Task</b>: set quota and forecast every quarter</li>
+<li><b>Action</b><ul>
+<li>Quota: BDR headcount, year over year, events, seasonality, low H1, high H2</li>
+<li>Work back from target through conversion rates</li>
+<li>Weekly commit, best case, upside. Tighter for some, even daily</li>
+<li>Track through the quarter, catch a slow one early</li>
+<li>Reseller feedback both ways, into my MBRs with country heads and BU leads</li>
+<li>Shortfall: flagged early, or an over-confident commit, squeeze elsewhere</li></ul></li>
+<li><b>Result</b>: 73% average, no big miss left unrecovered by quarter end</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I ran the sellers directly through the early launch, set quota and forecast every quarter, and <mark>qualified demand to sales averaged 73%</mark>.</p>
+<p><b>Situation.</b> I ran the sellers directly through the early launch, and a regional manager took over as it scaled. SDRs, a team of 10 to 15, were level one. They took the leads the VDC process had cleaned up and made first contact on whichever channel fit. BDRs, about 10, received validated leads and closed them. <mark>SMB deals went straight to our SMB reseller partners</mark>, and bigger deals went to the Cisco account managers. The quarterly pipeline ran up to USD 50M.</p>
+<p><b>Task.</b> I set quota and forecast every quarter.</p>
+<p><b>Action.</b> <mark>I started from the target and worked backwards.</mark> We set quota from BDR headcount, year over year, upcoming events and seasonality, since our first half ran lower than the second. Then I worked back through our conversion rates to see what pipeline we needed. Every week, each BDR called their deals as <mark>commit, best case or upside</mark>. For some it was daily. That commit was what went to leadership, and I tracked progress through the quarter so a slow one showed early.</p>
+<p>I also gave our resellers feedback, took theirs, and brought it into my MBRs with country heads and business unit leads.</p>
+<p>When we fell short, it was usually something I’d flagged early, like a rep dealing with a family issue, or an over-confident commit. Either way, we looked for where else in the pipeline to squeeze.</p>
+<p><b>Result.</b> Qualified demand to sales averaged 73%, and <mark>I don’t recall a big miss we didn’t recover</mark> before quarter end.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Your own quota: none personal. I owned the team’s quota and forecast</li>
+<li>Coverage ratio: rarely used it, say so</li>
+<li>The 79% peak: likely good launch timing, do not oversell it</li>
+<li>Biggest miss: <span class="cf">say I don’t recall one we didn’t recover, not never</span></li>
+<li>Events slipping: at most moved to the next month</li>
+<li>Deal coaching: the weekly commit call was the coaching, see Enable for how the methodology fed it</li></ul></div></details>
+</section>
+
+<section class="p c1" id="enable" hidden>
+<p class="hook">I rolled out three sales methodologies to the same APJC sellers as the operating model changed, BANT to ANUM to MEDDPICC, and built the new hire programme that got them selling.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: vendor sellers used SPIN, complex products, security, data centre incl. HyperFlex, cloud, APJC markets</li>
+<li><b>Task</b>: get every seller qualifying the same way, and new hires productive fast</li>
+<li><b>Action</b><ul>
+<li>Methodology: introduced BANT, evolved to ANUM, then MEDDPICC when sellers moved in-house</li>
+<li>Didn’t create them: studied each, introduced remotely, made sure it showed up in their deals</li>
+<li>Same sellers throughout, so each rollout changed in content, not a restart</li>
+<li>NHTP: four weeks, my content, Cisco SMEs brought in, hours of online learning, 1-on-1s, target from month one</li>
+<li>Weekly tests and roleplays all the way through, not only at the end</li>
+<li>Learn the product, then pitch it, then roleplay it</li>
+<li>2020: classroom to virtual, shorter sessions built for a laptop</li>
+<li>Every hub build: training on products and process through go-live</li></ul></li>
+<li><b>Result</b>: most new hires hit target in month one. Methodology moved with the model, team averaged 73% qualified demand to sales</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> At Cisco I rolled out <mark>three sales methodologies to the same APJC sellers</mark> as the operating model changed, BANT, then ANUM, then MEDDPICC, and I built the new hire programme that got them selling.</p>
+<p><b>Situation.</b> The vendor’s sellers came in using SPIN. They were selling complex products, security, data centre including HyperFlex, and cloud, across markets from Japan and Korea to India and Australia.</p>
+<p><b>Task.</b> I needed every seller qualifying the same way, and new hires productive fast.</p>
+<p><b>Action.</b> I introduced BANT first. As the motion matured it evolved into ANUM, and when the sellers moved in-house as Cisco employees, <mark>MEDDPICC</mark>. I didn’t create any of them. I studied each one, introduced it to the sellers remotely, and <mark>made sure it showed up in their actual deals</mark>. Because it was largely the same sellers throughout, each rollout changed in content rather than starting over.</p>
+<p>For new hires I built the <mark>New Hire Training Program</mark>, four intense weeks. I designed the content and brought in Cisco experts for sellers to learn from directly. There were weekly tests and roleplays all the way through, not only at the end, because that’s what builds confidence. Sellers learned a product, then pitched it, then roleplayed it. In 2020 I moved it all from the training room to virtual and <mark>redesigned the sessions for a laptop</mark>, shorter and tighter.</p>
+<p><b>Result.</b> New hires carried a target from their first month after training, and <mark>most of them hit it</mark>. The methodology moved with the operating model, and the sellers carried it from vendor contracts into Cisco roles. Over that time the team averaged 73% qualified demand to sales.</p>
+<p class="lp">Say the 73% as a team result, not enablement alone.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Did you create MEDDPICC? No. Already created, I studied it, introduced it, made sure it was applied</li>
+<li>How did you know it stuck? Weekly tests and roleplays, and how deals were called in the weekly commit, see Sales</li>
+<li>Ramp time: four weeks of training, target from month one, most hit it. No cleaner figure, don’t invent one</li>
+<li>Different cultures: Hiring story, and the APJC scope, Japan and Korea to India and ANZ</li>
+<li>Programmes from scratch: every hub build included the training, and SuperMan</li></ul></div></details>
+</section>
+
+<section class="p c1" id="score" hidden>
+<p class="hook">I worked with Analytics on predictive lead scoring, and I decided which leads went straight to sellers, which were nurtured, and when to call.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: VDC leads flowing in, sellers’ time limited</li>
+<li><b>Task</b>: put sellers on the leads most likely to buy, at the right moment</li>
+<li><b>Action</b><ul>
+<li>Analytics built the scoring on SFDC digital-footprint data</li>
+<li>Watched lead activity, predicted which paths usually sold, and when to call</li>
+<li>Mine: told Analytics what Ops needed first, they validated it with data</li>
+<li>Routing: Hot, Warm, Cold. Call, email, or invite to the next event</li>
+<li>Nurture through Outreach sequences and automation</li>
+<li>Integrated SFDC with a couple of external apps through their APIs</li></ul></li>
+<li><b>Result</b>: <span class="cf">team held 73% qualified demand to sales, say it as a team result</span></li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> At Cisco I worked with our Analytics team on <mark>predictive lead scoring</mark>, and I decided which leads went straight to sellers, which were nurtured, and when to call.</p>
+<p><b>Situation.</b> Leads were flowing into the VDC, and our sellers only had so much time.</p>
+<p><b>Task.</b> I needed sellers spending that time on the leads most likely to buy, at the right moment.</p>
+<p><b>Action.</b> Analytics built a scoring model on the digital footprint we tracked in Salesforce. We watched what each lead did, and from the data we could see <mark>which paths usually ended in a sale, and the right time to call</mark>. My part was the routing. Leads that scored high went straight to sellers. The rest were nurtured through Outreach sequences and automation until they were ready. Along the way I connected Salesforce to a couple of external applications through their APIs.</p>
+<p><b>Result.</b> <span class="cf">The team held a 73% qualified demand to sales ratio.</span> It’s the same thinking I’d bring to enablement, <mark>let the data decide where a seller’s time goes</mark>.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Is that AI? Back then we called it predictive scoring. Today it would be packaged as AI. The thinking is the same</li>
+<li>Did you build the model? No. Analytics built it. I owned the routing and the nurture path</li>
+<li>Tools: Salesforce, Outreach with SFDC</li>
+<li>Do not say AI-powered. Do not claim the 73% came from scoring alone</li></ul></div></details>
+</section>
+
+<section class="p c1" id="hubs" hidden>
+<p class="hook">I took ten fragmented sites down to three hubs with one vendor and zero SLA breaches through cutover, and sales never stopped.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: uneven teams in almost every APJC country, little coordination</li>
+<li><b>Task</b>: coordination, efficiency, budget, sales still running</li>
+<li><b>Action</b><ul>
+<li>Diagnose: Six Sigma, conversion by country, trim China and India first, smaller countries cover each other</li>
+<li>Redesign: keep India, China and Singapore, leader budgets for it, dashboards, tools, swimlanes</li>
+<li>Vendor: easy way was keep existing, workshops pointed to one, RFP to 12, evaluation and site visits, 3 months to select, 3 to launch</li>
+<li>Singapore: skeptical on cost, vendor won me on languages and premium brand</li>
+<li>Sales kept running: categorise and prioritise, marketers and country heads in early, targets held, daily tracking</li>
+<li>Pushback: existing agents, firm and fair, performers offered the move</li>
+<li>Near miss: vendor wanted own sites, higher charge, more control. Cisco sites, sellers feel Cisco</li></ul></li>
+<li><b>Result</b>: 10 to 3, one vendor, zero SLA breaches</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I took <mark>ten fragmented sites down to three hubs</mark> in China, India and Singapore, with one vendor and <mark>zero SLA breaches</mark> through cutover, while sales kept running.</p>
+<p><b>Situation.</b> I inherited marketing call centre teams in almost every APJC country, uneven in size and barely coordinated.</p>
+<p><b>Task.</b> My job was to improve coordination, efficiency and budget use without stopping sales.</p>
+<p><b>Action.</b> I used Six Sigma tools to see which countries converted and what headcount was sustainable. I trimmed the overstaffed sites first, China and India, and had the smaller countries cover each other. Then I proposed keeping India, China and Singapore as hubs. My leader budgeted for it, along with new dashboards, tools and swimlanes.</p>
+<p>The easy option was to keep the existing vendors. But our workshops kept showing that <mark>one vendor would make the experience far more consistent</mark>. I sent an RFP to 12 vendors and led the regional evaluation and site visits. Selection took three months and the launch another three. I was skeptical about Singapore because of cost, but the winning vendor showed a compelling way to run all the languages there while keeping Cisco a premium brand.</p>
+<p>Sales could not pause. I categorised and prioritised leads, brought the marketers and country heads in early, held targets steady, and tracked results daily. The hardest part was the existing agents. I was firm and fair, and the performers were offered a move to the new vendor.</p>
+<p>The near miss was the vendor wanting to run the hubs in their own sites. That meant a higher charge and much more control on their side. I chose Cisco sites, because I wanted the sellers to <mark>feel they were Cisco</mark>, close to the experts in sales, marketing and engineering, and to leadership every day. So the centres sat in Cisco sites, on Cisco tools, with Cisco people, co-trained by Cisco experts.</p>
+<p><b>Result.</b> Ten sites became three hubs, with one vendor and zero SLA breaches through cutover.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Why not keep the existing vendors: easy, but workshops showed one vendor gave a more consistent experience</li>
+<li>One vendor beyond the three hubs: yes, across the hubs and across regions</li>
+<li>Full near miss answer: Int tab, If they bite</li></ul></div></details>
+</section>
+
+<section class="p c1" id="partner" hidden>
+<p class="hook">No partner title. The closest was the SMB reseller partners my BDRs handed deals to at Cisco.</p>
+<p class="lp">Honest, do not stretch it.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>BDRs: SMB deals straight to SMB reseller partners, bigger deals to Cisco AMs</li>
+<li>Resellers only, no SIs</li>
+<li>Onboarded the SMB partners to the VDC setup, how leads were gathered, small but quality</li>
+<li>Feedback both ways, theirs into my MBRs with country heads and BU leads</li>
+<li>Their feedback: deals too small, Cisco opened larger deals under a set amount</li>
+<li>Also: faster, clearer handover, consistency both sides</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>I haven’t held a partner title. The closest was at Cisco. My BDRs handed SMB deals straight to SMB reseller partners, and bigger deals went to the Cisco account managers. I onboarded those SMB partners to the VDC setup and walked them through how our leads were gathered, to <mark>earn their trust that the leads were smaller but quality</mark>. I gave them feedback and took theirs into my MBRs with country heads and business unit leads. Their biggest point was that the deals were too small, and <mark>that became the reason Cisco opened up larger deals</mark>, under a set amount, to partners.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Did you manage partners or allocate leads? No. AMs had their assigned partners. I worked with the resellers on the SMB path</li>
+<li>Other changes from feedback: none I remember beyond faster, clearer handovers</li></ul></div></details>
+</section>
+
+<section class="p c2" id="telco" hidden>
+<p class="hook">A failing 24/7 telco account, turned around. The client asked me to build a new site within six months and the team grew from 50 to 300.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: day 2, 8am, agents stopped taking calls, CEO on site</li>
+<li>Day 1: SLAs just short, missed every month, no alarm until the client was unhappy</li>
+<li>Real issues: facilities, unclear measures, no incentives</li>
+<li><b>Task</b>: get agents back on the phones and turn it around</li>
+<li><b>Action</b><ul>
+<li>Split: CEO to client CEO, me to client manager and agents</li>
+<li>Mid-day update, regular updates committed</li>
+<li>Used being new, chance to deliver by a committed timeframe, no change then we gather again</li>
+<li>Theirs to own, managers of their own time, esp. the vocal ones</li>
+<li>Realistic SLAs, trackers, dashboards, pushed back on targets</li>
+<li>90% answered, 5% abandoned max, 80/20</li>
+<li>Taught rostering and call swings</li>
+<li>Quality score aligned to CSAT and NPS</li></ul></li>
+<li><b>Result</b>: failing to passing, new site, 50 to 300, client reference</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I took over a failing 24/7 telco account on a day agents stopped taking calls, and we turned it around. Within six months <mark>the client asked me to help build a new site</mark>, and the team grew <mark>from 50 to 300</mark>.</p>
+<p><b>Situation.</b> On my second day, with my CEO on site, agents gathered at 8am and stopped picking up. The day before, I’d seen SLAs were just short of target and missed every month, so nothing had set off an alarm until the client got unhappy. The agents had real issues that had built up, basic facilities, unclear performance measures, and no incentives.</p>
+<p><b>Task.</b> I had to get agents back on the phones and turn the account around.</p>
+<p><b>Action.</b> My CEO took the client’s CEO. I took the client’s manager and the agents. By mid-day I’d updated both and committed to regular updates. I <mark>used being new to ask the agents for a chance</mark> to deliver what I’d promised by a committed timeframe, and if they saw no change, we would gather again. I talked to them like <mark>managers of their own time</mark>, especially the vocal ones, and made it theirs to own and fix too.</p>
+<p>With the client’s manager I set realistic SLAs, trackers and dashboards, and pushed back on unreasonable targets. We tracked 90% answered, no more than 5% abandoned, and 80% answered in 20 seconds. I showed the team how to roster and swing calls until they could run it themselves, and realigned the quality score to how customers measure us.</p>
+<p><b>Result.</b> The mood moved from problem-finding to solution-making in days. The account went from failing to passing, and the client now uses us as a turnaround reference.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Results from people who don’t report to you: the client side, their manager, their sponsorship of incentives</li>
+<li>Motivating the group: used being new, committed timeframe, made it theirs to own</li>
+<li>The lesson side of this account: Mis, Mistake 1</li></ul></div></details>
+</section>
+
+<section class="p c2" id="scale" hidden>
+<p class="hook">I launched contact centre sites in four cities from scratch and grew the workforce from 300 to 1,500 while holding SLA and quality.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: $27M TCV, full P&amp;L, four sites from scratch, Jakarta, Bandung, Hanoi, Ho Chi Minh City</li>
+<li><b>Task</b>: launch each site and grow while holding SLA and quality</li>
+<li><b>Action</b><ul>
+<li>Before each go-live: plan, resources, procurement, facilities, telco, training</li>
+<li>Service transition: incident handling, escalation standards</li>
+<li>People side: hiring, job descriptions, onboarding, curriculum, offboarding, House Rules</li>
+<li>Same quality standards across every site, audit-ready</li></ul></li>
+<li><b>Result</b>: 300 to 1,500 across Singapore and Indonesia, SLA and quality held</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I launched contact centre sites in <mark>four cities from scratch</mark> and grew the workforce <mark>from 300 to 1,500</mark> across Singapore and Indonesia, while holding SLA and quality.</p>
+<p><b>Situation.</b> I owned a $27M portfolio with full P&amp;L, and four sites to launch from scratch, Jakarta, Bandung, Hanoi and Ho Chi Minh City.</p>
+<p><b>Task.</b> I had to launch each site and grow the workforce while holding SLA and quality.</p>
+<p><b>Action.</b> For each site I planned the launch, allocated resources, and lined up facilities, telco, procurement and training ahead of go-live. I set service transition standards for incident handling and escalation, and built the people side, from hiring and job descriptions to onboarding, curriculum, offboarding and House Rules. The same quality standards ran across all sites so each one was audit-ready.</p>
+<p><b>Result.</b> The workforce grew from 300 to 1,500, and SLA and quality held.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Do not mix with Telco, that team grew from 50 to 300 on one account</li>
+<li>Developing the leaders through the growth: SuperMan</li></ul></div></details>
+</section>
+
+<section class="p c2" id="superman" hidden>
+<p class="hook">Good leaders were leaving with nowhere to go. I built Super-Man Development, and most of them moved up. One is a director today.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: TP, a handful of managers, many supervisors, potential, nowhere to go</li>
+<li>Attrition, low engagement, managers closer to the client than to TP</li>
+<li><b>Task</b>: give them a path and a reason to stay</li>
+<li><b>Action</b>: Super-Man, SUPERvisors and MANagers<ul>
+<li>Excel, PowerPoint, communication, handling stress</li>
+<li>Sessions with Finance and IT, see how the business runs</li>
+<li>Open to anyone who raised a hand from other teams</li></ul></li>
+<li><b>Result</b>: most supervisors became assistant managers and managers, one a director today running special accounts</li>
+<li>Ran it again at A&amp;G: smaller team, same concept, monthly, AI added to the discussions</li>
+<li>Thread: people perform when they feel they belong</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I built a development programme because <mark>good leaders were leaving for lack of a path</mark>. Most of them moved up, and <mark>one is a director today</mark>.</p>
+<p><b>Situation.</b> At Teleperformance I led a handful of managers and a lot more supervisors, with real potential and nowhere to go. We had attrition, and some managers <mark>identified more with the client than with TP</mark>.</p>
+<p><b>Task.</b> I needed to give them a path, and a reason to feel part of TP.</p>
+<p><b>Action.</b> I created <mark>Super-Man Development, for SUPERvisors and MANagers</mark>. It covered the basics like Excel and PowerPoint, plus communication and handling stress. It also included sessions with Finance and IT, so they could see how the rest of the business runs. Anyone from other teams who raised their hand was welcome too.</p>
+<p><b>Result.</b> Most of the supervisors went on to become assistant managers and managers. One of them is a director today, running special accounts. <mark>I ran it again at Auto and General</mark> for a smaller team, monthly through my contract, with almost the same sessions plus how AI fits into the work.</p></div></details>
+<details><summary>Be ready</summary><div><ul>
+<li>Developing a team’s people: same idea, a path, exposure to the business, check in on the best too (Mistake 2)</li>
+<li>Attrition: it was the trigger, no figure remembered, do not quote one</li>
+<li>AI in the A&amp;G sessions: discussion topic only, nothing more</li></ul></div></details>
+</section>
+
+<section class="p c3" id="leads" hidden>
+<p class="hook">I redesigned lead handling in a regulated insurance contact centre. New business went from 11% to 13% and lead burn from around 90% to under 1% within two months.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>Situation</b>: team of 50, half Sales, half Aftersales, I owned both, cold leads were where effort was lost</li>
+<li><b>Task</b>: lift new business and stop leads going to waste</li>
+<li><b>Action</b><ul>
+<li>Redesigned cold lead handling, launched a dedicated Winback team</li>
+<li>Tiered commission across Hot, Warm and Cold</li>
+<li>Real-time dashboard, Lean Six Sigma, same-day visibility</li></ul></li>
+<li><b>Result</b>: 11% to 13%, lead burn around 90% to under 1% in two months</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I redesigned how leads were handled in a regulated insurance contact centre. New business conversion went <mark>from 11% to 13%</mark>, and lead burn <mark>from around 90% to under 1%</mark> within two months.</p>
+<p><b>Situation.</b> I owned a team of 50, half Sales and half Aftersales. Cold leads were where effort was being lost.</p>
+<p><b>Task.</b> I needed to lift new business conversion and stop leads going to waste.</p>
+<p><b>Action.</b> I redesigned how they were handled and launched a dedicated Winback team to recover them. I built a tiered commission framework across Hot, Warm and Cold leads so sellers had a reason to prioritise the right ones. And I built a real-time dashboard using Lean Six Sigma methods so leadership could see pipeline health, seller performance and conversion the same day.</p>
+<p><b>Result.</b> New business conversion went from 11% to 13%, and lead burn, leads not contacted within three days, fell from around 90% to under 1% within two months.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Scale: monthly targets of $1 to 1.5M new business and about $2M renewals, within a $40M annual combined target</li></ul></div></details>
+</section>
+
+<section class="p c4" id="cohere" hidden>
+<div class="sub"><button class="stab" data-s="co-prep">Prep</button><button class="stab" data-s="co-role">Role</button><button class="stab" data-s="co-screen">Screen</button><button class="stab" data-s="co-bridge">Bridge</button><button class="stab" data-s="co-why">Why</button><button class="stab" data-s="co-map">Map</button><button class="stab" data-s="co-ai">AI</button><button class="stab" data-s="co-90">90</button><button class="stab" data-s="co-market">Market</button><button class="stab" data-s="co-terms">Terms</button><button class="stab" data-s="co-ask">Ask</button><button class="stab" data-s="co-debrief">Debrief</button></div>
+<p class="lp hint">Revenue Enablement Manager, APAC. Recruiter screen with Nathan Thompson, Mon 14 Dec, then Lindsay. Start with Prep.</p>
+
+<div class="sp" id="co-prep" hidden>
+<p class="hook">Recruiter screen, Mon 14 Dec, Nathan Thompson. Win it on clarity, not depth. Work down this list.</p>
+<details open><summary>Decide before the call</summary><div><ul>
+<li>Salary: ask for their range first. If pushed, S$140,000 to S$180,000 base, flexible on the total package including equity. Never give your last salary</li>
+<li>Start date: available now, paced by the Employment Pass. Calm, not eager, see Screen</li>
+<li>Location: Singapore-based, travel as often and as long as the field needs. Your order: stay in Singapore and travel, then move alone with family in Singapore, whole family only if sponsored</li>
+<li>Work pass: I’ll need an Employment Pass. Say it once, plainly</li>
+<li>Lidya: a friend at Cohere, Lidya Salim, referred me. Nothing about who she passed it to</li></ul></div></details>
+<details><summary>Study this week</summary><div><ul>
+<li>Cohere products, one line each, see <button class="go" data-go="cohere" data-sub="co-terms">Terms</button> and <button class="go" data-go="cohere" data-sub="co-market">Market</button></li>
+<li>RAG, model selection, competitive differentiation, the JD names all three. Hooks: RAG is your Smart knowledge base, model selection is your lead routing, differentiation is the Hubs choice to keep work in Cisco’s own sites</li>
+<li>Watch: IBM “What is RAG”, Patrick Lewis intro to RAG (MLST), a Cohere North 2 demo, Nick Frosst chapters at 0:00, 3:31, 12:30, 16:14, 27:57, see <button class="go" data-go="cohere" data-sub="co-market">Market</button></li>
+<li>MEDDPICC, every letter by heart</li>
+<li>Command of the Message: know what it is, say you haven’t used it, MEDDPICC is your depth</li></ul></div></details>
+<details><summary>Practise out loud</summary><div><ul>
+<li><button class="go" data-go="intro">Intro</button>, about 50 seconds, close with <button class="go" data-go="cohere" data-sub="co-bridge">Bridge</button></li>
+<li><button class="go" data-go="cohere" data-sub="co-why">Why</button></li>
+<li><button class="go" data-go="enable">Enable</button> and <button class="go" data-go="score">Score</button>, under a minute each for Nathan</li>
+<li><button class="go" data-go="cohere" data-sub="co-ai">AI</button> script</li>
+<li><button class="go" data-go="gap">Gap</button>, 20 seconds</li></ul></div></details>
+<details><summary>Ask Lidya before Monday</summary><div><p class="lp">Sent 8 Dec. Paste her answers to Claude when they come.</p><ul>
+<li>Which competitors show up most in APAC deals?</li>
+<li>Where do new sellers struggle most?</li>
+<li>What does Lindsay value in enablement?</li></ul></div></details>
+<details><summary>Gaps, and what to say</summary><div><table>
+<tr><td>AI used to scale enablement</td><td>Not as a company programme yet. Score at Cisco, your own AI workflow. See AI script</td></tr>
+<tr><td>Command of the Message</td><td>Not used. MEDDPICC rolled out and applied in deals</td></tr>
+<tr><td>RAG, AI concepts</td><td>Nice to have. Know the terms, don’t lecture</td></tr>
+<tr><td>Ramp time figure</td><td>No clean figure. Four weeks of NHTP, target from month one, most hit it</td></tr>
+<tr><td>Japan or Korea base</td><td>Singapore, covered both markets at Cisco</td></tr>
+<tr><td>Enablement certification</td><td>None. PMP and COPC, and NHTP built from scratch</td></tr>
+<tr><td>Japanese or Korean</td><td>Neither. Covered Japan and Korea at Cisco in English with local leaders. Would start Japanese, where Cohere is building. Bahasa took 3 months to understand, 6 to converse</td></tr>
+</table></div></details>
+<details><summary>Week plan, travelling</summary><div><ul>
+<li><b>Tue–Wed</b>: study, products and terms</li>
+<li><b>Thu</b>: decide salary, start date, travel line</li>
+<li><b>Fri–Sat</b>: practise out loud</li>
+<li><b>Sun</b>: mock screen with Claude</li>
+<li><b>Mon</b>: glance at Screen and Ask, then go</li></ul></div></details>
+</div>
+
+<div class="sp" id="co-role" hidden>
+<p class="hook">Generalist enablement for APAC field teams, design to rollout to measurement. Reports to the Head of Sales Enablement.</p>
+<details open><summary>The role</summary><div><table>
+<tr><td>Title</td><td>Revenue Enablement Manager, APAC</td></tr>
+<tr><td>Location</td><td>Singapore, where Lidya and about 10 Cohere staff sit. Nathan’s LinkedIn post said ideally Japan or Korea, maybe Singapore, so be ready</td></tr>
+<tr><td>Reports to</td><td>Head of Sales Enablement, Lindsay Morga, Raleigh</td></tr>
+<tr><td>Stage</td><td>Recruiter screen, Mon 14 Dec 2026. Then Lindsay</td></tr>
+<tr><td>Recruiter</td><td>Nathan Thompson, contract Talent Sourcer and Recruiter, Tokyo, hiring for APAC and Middle East expansion</td></tr>
+<tr><td>Friend inside</td><td>Lidya Salim, founding sales lead, referred me. Keep it generic, never say who she passed the CV to</td></tr>
+<tr><td>Posting</td><td><a href="https://jobs.ashbyhq.com/cohere/653e8ebb-bed4-4dae-b4bf-e936d6422a72">Ashby posting</a>, live with Apply on 3 Dec 2026, no posting date shown</td></tr>
+</table></div></details>
+<details><summary>JD vs you</summary><div><table>
+<tr><td>Operationalize MEDDPICC</td><td>Strong. <button class="go" data-go="enable">Enable</button>, BANT → ANUM → MEDDPICC</td></tr>
+<tr><td>Certification paths, new seller productivity</td><td>Strong. NHTP, weekly tests and roleplays</td></tr>
+<tr><td>Multi-region, cultures, time zones</td><td>Strong. Full APJC scope, EMEA covered too</td></tr>
+<tr><td>Programmes from scratch</td><td>Strong. Hub training builds, <button class="go" data-go="superman">SuperMan</button></td></tr>
+<tr><td>KPIs, analytics, prove ROI</td><td>Good. <button class="go" data-go="vdce">VDCE</button> monthly conversion review, dashboards</td></tr>
+<tr><td>Field coaching, deal reviews</td><td>Good. <button class="go" data-go="sales">Sales</button>, weekly commit calls</td></tr>
+<tr><td>Salesforce</td><td>Yes. Outreach with SFDC too</td></tr>
+<tr><td>AI-fluent, scaling enablement with AI</td><td>Partial to good. <button class="go" data-go="score">Score</button>, your own AI workflow. See <button class="go" data-go="cohere" data-sub="co-ai">AI</button>, never stretch</td></tr>
+<tr><td>Practical AI workflows, automate repeatable work</td><td>Strong. Your job search system, see <button class="go" data-go="cohere" data-sub="co-ai">AI</button></td></tr>
+<tr><td>Joint calls, deal coaching, in-market visits</td><td>Good. <button class="go" data-go="sales">Sales</button> weekly commit, hub site visits</td></tr>
+<tr><td>Field insights into content and playbooks</td><td>Good. <button class="go" data-go="vdce">VDCE</button> monthly review, <button class="go" data-go="partner">Partner</button> feedback</td></tr>
+<tr><td>Enablement content platform</td><td>Partial. Built the first knowledge base at Smart, carried it into TP. No enablement platform to name</td></tr>
+<tr><td>Command of the Message</td><td>Not on record. Don’t claim it</td></tr>
+<tr><td>Nice to have, AI/ML concepts like RAG</td><td>Gap. Know the terms, see Terms</td></tr>
+<tr><td>Nice to have, languages</td><td>Bahasa Indonesia, Filipino, basic Malay</td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="co-screen" hidden>
+<p class="hook">Recruiter screen. Clear and short. Under a minute per answer, save the full stories for Lindsay.</p>
+<details><summary>30-second pitch</summary><div><ul>
+<li>Ops and service delivery leader, BPO and tech, Southeast Asia and APJC</li>
+<li>At Cisco: NHTP for APJC sellers, rolled out BANT, ANUM, then MEDDPICC</li>
+<li>Complex products, security, data centre, cloud, Japan and Korea to India and ANZ</li>
+<li>Predictive lead scoring with Analytics, I decided which leads went to sellers and when to call</li>
+<li>Build with AI myself, own apps and an AI job search workflow with guardrails</li>
+<li>This role continues what I did at Cisco</li></ul></div></details>
+<details><summary>Likely questions</summary><div><table>
+<tr><td>Why enablement, after ops?</td><td>Enablement was always inside my ops roles. NHTP, methodology, SuperMan. Continuing, not starting over</td></tr>
+<tr><td>Tell me about yourself</td><td><button class="go" data-go="intro">Intro</button>, close with <button class="go" data-go="cohere" data-sub="co-bridge">Bridge</button></td></tr>
+<tr><td>Where are you based?</td><td>Singapore. Covered Japan and Korea at Cisco, comfortable across time zones</td></tr>
+<tr><td>Have you used AI to scale enablement?</td><td><button class="go" data-go="cohere" data-sub="co-ai">AI</button> script</td></tr>
+<tr><td>Work pass</td><td>If asked, plainly: I’ll need an Employment Pass</td></tr>
+<tr><td>Availability</td><td>I’m available now, so timing really depends on the Employment Pass. I can start as soon as it’s approved, flexible to whatever works for the team</td></tr>
+<tr><td>Salary expectations</td><td>I’d love to understand the range for the role first. For context, I’m looking at a base of S$140,000 to S$180,000, flexible on the total package, including equity</td></tr>
+<tr><td>Your last salary?</td><td>My last role was a contract with a different structure, so it isn’t a useful comparison. I’m focused on what this role is worth. Never give the figure</td></tr>
+<tr><td>Open to travel?</td><td>Very open. Enablement lands best in person, so Seoul, Tokyo and wherever the field needs me, as often and as long as it takes. At Cisco I worked across all of APJC</td></tr>
+<tr><td>Would you relocate?</td><td>I’m based in Singapore and happy to travel as much as the role needs. If it needs me in Seoul or Tokyo, I’m open to discussing it, including what support would make a family move work</td></tr>
+<tr><td>Time since December</td><td><button class="go" data-go="gap">Gap</button></td></tr>
+<tr><td>How did you hear about the role?</td><td>A friend at Cohere, Lidya Salim, referred me</td></tr>
+<tr><td>Competitors?</td><td>Mistral is the closest like-for-like. OpenAI and Anthropic are the ones buyers already know. Cohere wins on control and customisation for regulated buyers</td></tr>
+<tr><td>What is North?</td><td>Cohere’s agentic AI platform. A secure office inside the company. AI agents are the staff, Command is how they think, Compass and Rerank are the filing room where they find documents, a manager signs off. Nothing leaves the building. North 2, October, memory and cost controls</td></tr>
+<tr><td>RAG or fine-tuning?</td><td>RAG looks up the bank’s own documents before answering, so answers stay current and traceable. Fine-tuning trains the model further, so it talks and behaves the way the bank needs</td></tr>
+<tr><td>How did you build the scoring model?</td><td>I didn’t. Analytics did. I told them which leads Operations needed to prioritise, they validated it with the data, and I owned the routing: straight to sellers, email first, or nurture to the next event</td></tr>
+<tr><td>Ramp time? How fast to quota?</td><td>Four intense weeks of NHTP with weekly tests and roleplays, a target from the first month after training, and most of them hit it</td></tr>
+<tr><td>Your own quota?</td><td>No personal quota. I owned the team’s, quota and forecast for SDRs and BDRs every quarter, weekly commit calls. After I led the APJC rollout, lead response went 35% to 100% in six months, qualified demand to sales averaged 73%</td></tr>
+<tr><td>Korean or Japanese?</td><td>Neither, but I covered Japan and Korea at Cisco in English, with local leaders adapting content. Bahasa took me three months to understand and six to converse, and I’d start on Japanese, where Cohere is building. Then the travel line</td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="co-bridge" hidden>
+<p class="hook">Close the intro with this. The bridge between what the product can do and what a seller can confidently say.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>Always the bridge, teams serving customers ↔ client expecting numbers</li>
+<li>This role: product ↔ seller in front of a customer</li>
+<li>Every APAC market, each in its own way</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>That’s what this role is. <mark>The bridge between what Cohere’s products can do and what a seller can confidently say</mark> in front of a customer, in every APAC market.</p></div></details>
+</div>
+
+<div class="sp" id="co-why" hidden>
+<p class="hook">I’ve spent my career getting people who sell ready to sell. This is that, for enterprise AI.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>Cisco: NHTP, BANT → ANUM → MEDDPICC, complex products, APJC markets</li>
+<li>Seller in Korea and seller in Singapore, same message, own way</li>
+<li>Build with AI myself, own tools, workflow with guardrails</li>
+<li>Know why an enterprise needs to trust what the model gives back</li>
+<li>Cohere: security-first, regulated and public sector in Singapore and Korea</li>
+<li>Close: the bridge line</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> I’ve spent my career <mark>getting people who sell ready to sell</mark>, and Cohere is where I want to do that next.</p>
+<p>At Cisco I built the new hire programme for our APJC sellers and rolled out three methodologies to them, BANT, then ANUM, then MEDDPICC once they moved in-house. The products were complex, security, data centre and cloud, and the markets ran from Japan and Korea to India and Australia. So I know what it takes to get <mark>a seller in Korea and a seller in Singapore saying the same thing</mark>, each in their own way.</p>
+<p>I’ve also been building with AI myself. My own AI-assisted tools, and a rules-based workflow with guardrails against made-up output. So I know first-hand <mark>why a business needs to trust what the model gives back</mark>. That’s the conversation Cohere is having with regulated and public sector customers in Singapore and Korea.</p>
+<p>This role is the bridge between what the product can do and what a seller can confidently say. That’s the bridge I’ve always stood on.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Why not stay in ops? Enablement was the part of ops I kept building, at every employer</li>
+<li>Why Cohere over bigger AI firms? Security-first, built for enterprise, and APAC is early, so programmes get built, not inherited</li></ul></div></details>
+</div>
+
+<div class="sp" id="co-map" hidden>
+<p class="hook">Their likely questions, and the story to reach for.</p>
+<details open><summary>Question map</summary><div><table>
+<tr><td>How would you operationalize MEDDPICC?</td><td><button class="go" data-go="enable">Enable</button>, then <button class="go" data-go="sales">Sales</button> for the weekly commit</td></tr>
+<tr><td>A programme you built from scratch</td><td><button class="go" data-go="enable">Enable</button>, <button class="go" data-go="superman">SuperMan</button></td></tr>
+<tr><td>How do you prove enablement works?</td><td><button class="go" data-go="vdce">VDCE</button> monthly review, <button class="go" data-go="vdc">VDC</button></td></tr>
+<tr><td>Coaching a rep on a live deal</td><td><button class="go" data-go="sales">Sales</button></td></tr>
+<tr><td>Different cultures and markets</td><td><button class="go" data-go="hiring">Hiring</button>, <button class="go" data-go="hubs">Hubs</button></td></tr>
+<tr><td>Using AI to scale your work</td><td><button class="go" data-go="cohere" data-sub="co-ai">AI</button></td></tr>
+<tr><td>Working with Product, Marketing, RevOps</td><td><button class="go" data-go="vdce">VDCE</button>, <button class="go" data-go="vdc">VDC</button></td></tr>
+<tr><td>Disagreed with leadership</td><td><button class="go" data-go="mistake" data-sub="mistake1">Mistake 1</button></td></tr>
+<tr><td>A failure</td><td><button class="go" data-go="mistake" data-sub="mistake2">Mistake 2</button></td></tr>
+<tr><td>Why Cohere, why this role</td><td><button class="go" data-go="cohere" data-sub="co-why">Why</button></td></tr>
+<tr><td>First 90 days</td><td><button class="go" data-go="cohere" data-sub="co-90">90</button></td></tr>
+<tr><td>Time since December</td><td><button class="go" data-go="gap">Gap</button></td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="co-ai" hidden>
+<p class="hook">The JD wants a track record of scaling enablement with AI. Say what you’ve built, then what you’d try. Never stretch it.</p>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> Not as a company programme yet, but <mark>I’ve built the habit</mark>, at work and on my own.</p>
+<p>At Cisco I worked with Analytics on predictive lead scoring and Outreach sequences. <mark>They built the model, I decided where sellers’ time went</mark>. On my own, I built an AI agent for my job search, from reviewing roles to scoring fit and drafting, with reusable skills and <mark>guardrails so it never makes things up</mark>.</p>
+<p>That’s what I’d bring here. <mark>Find the repeatable work, automate it, and keep a human check where trust matters.</mark></p></div></details>
+<details><summary>What I’ve done</summary><div><ul>
+<li><b>Lead with</b> predictive lead scoring at Cisco, see <button class="go" data-go="score">Score</button>. Call it predictive, never AI-powered</li>
+<li>JD match, practical AI workflows: my job search system, LinkedIn review to CV review, fit scoring, guardrails against fabrication, ATS testing, automated job sweeps, now one agent with a skills library</li>
+<li>Built my own AI-assisted apps, for the elderly and for teenagers</li>
+<li>A&amp;G 2025: exposed the business to the possibilities of AI, and brought AI into SuperMan sessions</li>
+<li>Supporting only, it sounds dated alone: the VDC chatbot rollout for China data-privacy rules</li>
+<li>LinkedIn Learning AI courses, one certified</li></ul></div></details>
+<details><summary>What I’d try here</summary><div><ul>
+<li>Roleplay practice partners so sellers rehearse pitches between live sessions</li>
+<li>Call notes and win-loss reviews turned into battle card updates</li>
+<li>Draft localized content per market, reviewed by local field leaders</li>
+<li>Certification quizzes generated from new product releases</li>
+<li>Frame these as ideas to test with Lindsay, not things you’ve run</li></ul></div></details>
+<details><summary>Do not say</summary><div><ul>
+<li>That you’ve scaled enablement with AI tools at a company</li>
+<li>Anything about building or training models, RAG pipelines or AI engineering</li>
+<li>Name tools you haven’t used</li>
+<li>That your rosary, FX or other apps are agents. They’re AI-assisted builds. The job search system is the agent, it runs on Claude, you designed its skills and guardrails</li>
+<li>Agents for Cisco sellers. Say sellers, save agent for AI</li></ul></div></details>
+</div>
+
+<div class="sp" id="co-90" hidden>
+<p class="hook">Listen, one view, then a rhythm. Draft, adjust after the recruiter call.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li><b>30</b>: listen. Lindsay, Lidya, APAC field leaders in Korea, Japan, Singapore, RevOps. Join live calls</li>
+<li><b>60</b>: one view. Ramp time, win rates, how MEDDPICC shows up in deal reviews, content audit</li>
+<li><b>90</b>: rhythm. First certification path piloted with new hires, MEDDPICC deal-review cadence with managers, battle cards for the top competitors</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>In the first month I’d <mark>listen</mark>. Lindsay, Lidya, the field leaders in Korea, Japan and Singapore, and RevOps, and I’d sit in on live calls. By the second month I’d have <mark>one view</mark> of where we are, ramp time, win rates, how MEDDPICC actually shows up in deal reviews, and what content sellers really use. By the third, <mark>a rhythm</mark>. A first certification path piloted with new hires, a deal-review cadence with managers, and battle cards for the competitors we meet most.</p></div></details>
+</div>
+
+<div class="sp" id="co-market" hidden>
+<p class="hook">Security-first enterprise AI, growing fast in APAC, heavy on regulated and public sector. Sources dated.</p>
+<details><summary>Cohere</summary><div><ul>
+<li>Toronto HQ. Describes itself as the leading security-first enterprise AI company, building foundation models and end-to-end products (JD, 3 Dec 2026)</li>
+<li>Products: North (agentic AI platform), Compass (search), Command (models), Embed, Rerank, Transcribe, Model Vault, Parse</li>
+<li>North 2 launched 5 Oct 2026, agent memory, new orchestration, cost controls (<a href="https://www.unite.ai/?p=488781">Unite.AI, Oct 2026</a>)</li>
+<li>Command A+ released open-source, 20 May 2026 (<a href="https://cohere.com/blog/tag/product-launch">Cohere blog</a>)</li></ul></div></details>
+<details><summary>APAC</summary><div><ul>
+<li>Seoul is the APAC hub. Aug 2026 briefing: subsidiaries in Korea and Japan, APAC team to double again by year-end, team doubled and customers up 5x in 12 months (<a href="https://koreaherald.com/article/10831887">Korea Herald, Aug 2026</a>)</li>
+<li>Hub covers Korea, Japan and Singapore, with India, Australia and Taiwan next (<a href="https://en.edaily.co.kr/news/eda202608055685/">Edaily, 5 Aug 2026</a>)</li>
+<li>Singapore: CSIT partnership for secure AI in national security, 5 Nov 2026 (<a href="https://www.taiwannews.com.tw/en/news/6472409">PR Newswire via Taiwan News</a>)</li>
+<li>Singapore: Defence AI Accelerator, 3 Nov 2026 (<a href="https://www.webull.com/news/15857641175933952">PR Newswire via Webull</a>)</li>
+<li>Japan: new legal entity planned, 13 Nov 2026 (<a href="https://kyodonewsprwire.jp/release/202611130112">Kyodo PR Wire</a>)</li>
+<li>Partners in the region: LG CNS, Fujitsu, Japan’s Digital Agency</li>
+<li>Leaders named in the press: Hwa-jin Jang, APAC president (Aug 2026). Andrew Chang, VP APAC (Nov 2026). <span class="cf">check current titles on LinkedIn</span></li></ul></div></details>
+<details><summary>Why Cohere is unique</summary><div><ul>
+<li>Nick Frosst, co-founder: <a href="https://youtu.be/qBjoB7_Gxho">Cohere Co-Founder Nick Frosst on Enterprise AI and Sovereignty</a>, AI Chat, Apr 2026</li>
+<li>Chapters worth it: 0:00 intro, 3:31 unique approach, 12:30 ROI vs AGI, 16:14 sovereignty, 27:57 common adoption mistakes (seller objections)</li>
+<li>Nick’s three reasons: not a consumer business, so no competing for attention, no ads. Built for the enterprise, making each person better at their job. Neither American nor Chinese, it’s Canadian</li>
+<li>Say it: Cohere isn’t chasing consumers or attention. It’s built to make people better at their jobs, and it’s neither American nor Chinese, which matters to governments and banks in Asia thinking about sovereignty</li>
+<li>Nick at North’s launch: LLMs are only as good as the data they have access to, so they need to be deployed in the customer’s environment</li>
+<li>Your line: Cohere isn’t in the biggest-model race. It wins on control and customisation for regulated buyers</li></ul></div></details>
+<details><summary>How North fits together</summary><div><table>
+<tr><td>North</td><td>The platform where AI agents live and work. Contact centre: the centre itself</td></tr>
+<tr><td>Command</td><td>The model that reads, reasons, writes. The agent’s brain</td></tr>
+<tr><td>Compass, Embed, Rerank</td><td>Find the right company documents and sort by relevance. Knowledge base search</td></tr>
+<tr><td>RAG</td><td>Look things up first, then answer. Agent checks the knowledge base</td></tr>
+<tr><td>Model selection</td><td>North 2 assigns models per team, even non-Cohere ones. Which agent tier takes which call</td></tr>
+<tr><td>Private deployment</td><td>On-premises, private cloud or air-gapped. The centre sits in the client’s own building</td></tr>
+</table>
+<p style="margin-top:8px"><b>North 2</b>, 5 Oct 2026: security, capability and cost control together. Agents run multistep work and bring a person in for sign-off, keep memory, share skills. Spending caps per user, agent and team. Connectors to Slack, GitHub, SharePoint, OneDrive. Guardrails for personal data and prompt injection.</p>
+<p><b>Say it to Nathan</b>: North is Cohere’s agentic AI platform. I picture it as a secure office inside the company. The AI agents are the staff, Command is how they think, Compass and Rerank are the filing room where they find the right documents, and a manager signs off on anything important. Nothing leaves the building. North 2, out in October, added memory and cost controls.</p>
+<p><b>For Lindsay, only if asked how your background fits</b>: it’s like a contact centre in your own building. I’ve run that model for 25 years, with people instead of AI agents.</p></div></details>
+<details><summary>Competitors, ranked</summary><div>
+<p class="lp">Claude’s judgement from public sources. Lidya’s answer overrides it. Claude is made by Anthropic, weigh #3 with that in mind.</p>
+<ol>
+<li>Mistral AI: closest like-for-like, enterprise and sovereign</li>
+<li>OpenAI: buyers know it best</li>
+<li>Anthropic: strong with enterprises</li>
+<li>Microsoft and Google: bundled into cloud and productivity contracts</li>
+<li>Glean and Writer: same budget line as North</li>
+<li>Local sovereign models in Korea and Japan: sovereign read as made at home. LG and Upstage are partners too</li>
+<li>Dify: agent-building platform, low end</li></ol>
+<p style="margin-top:8px">Sample battle cards: <a href="https://claude.ai/artifact/86XbXaA16rqX7TXSg6KAGe">Cohere Battle Cards (Sample)</a>. Public sources only, a portfolio piece for Lindsay.</p></div></details>
+<details><summary>What it means for this role</summary><div><ul>
+<li>A field team doubling fast across Korea, Japan and Singapore needs certification paths and short ramp time</li>
+<li>Regulated and public sector buyers, so sellers need confident security and trust narratives</li>
+<li>Your regulated work helps here, MAS-regulated insurance, GDPR for Singapore campaigns, the China data-privacy chatbot</li></ul></div></details>
+</div>
+
+<div class="sp" id="co-terms" hidden>
+<p class="hook">Know them to follow along. Don’t use them as if you ran them.</p>
+<details><summary>Enablement</summary><div><table>
+<tr><td>MEDDPICC</td><td>Metrics, Economic buyer, Decision criteria, Decision process, Paper process, Identify pain, Champion, Competition</td></tr>
+<tr><td>Command of the Message</td><td>A value-messaging sales framework, often paired with MEDDPICC</td></tr>
+<tr><td>Ramp time</td><td>How long a new seller takes to reach full productivity</td></tr>
+<tr><td>Win rate</td><td>Share of qualified deals that close won</td></tr>
+<tr><td>Deal velocity</td><td>How fast deals move through the pipeline</td></tr>
+<tr><td>Battle card</td><td>One-page guide for handling a specific competitor</td></tr>
+<tr><td>Certification path</td><td>Staged tests a seller passes to be cleared to sell or demo</td></tr>
+<tr><td>Enablement platform</td><td>Where content, training and certifications live for sellers</td></tr>
+</table></div></details>
+<details><summary>Enterprise AI</summary><div><table>
+<tr><td>Foundation model</td><td>A large general model that products are built on</td></tr>
+<tr><td>Agentic AI</td><td>AI that carries out multi-step tasks, not only answers</td></tr>
+<tr><td>RAG</td><td>Retrieval-augmented generation, the model looks up a company’s own documents before answering</td></tr>
+<tr><td>Embed, Rerank</td><td>Models that turn text into searchable form and sort search results by relevance</td></tr>
+<tr><td>Sovereign AI</td><td>AI deployed so data and control stay within a country or organisation</td></tr>
+<tr><td>Private deployment</td><td>Running the model on the customer’s own cloud or servers</td></tr>
+<tr><td>Fine-tuning</td><td>Further training a model on a customer’s own data. Optional, not a launch step</td></tr>
+<tr><td>RAG vs fine-tuning</td><td>RAG looks things up, so answers stay current and traceable. Fine-tuning shapes how the model talks and behaves</td></tr>
+<tr><td>Model selection</td><td>Choosing which model fits a use case on cost, speed and quality</td></tr>
+<tr><td>AGI</td><td>Artificial general intelligence, AI as capable as a person at almost any task. OpenAI and Anthropic aim for it, Cohere doesn’t, ROI over AGI</td></tr>
+<tr><td>MCP</td><td>Model Context Protocol, a standard plug that lets AI agents act in other software. Developed by Anthropic, North supports it</td></tr>
+<tr><td>Air-gapped</td><td>Fully cut off from the internet, what defence and government often need. Nothing gets in, nothing gets out. Not the same as private deployment</td></tr>
+<tr><td>North 2</td><td>Cohere’s agent platform update, Oct 2026, security, capability and cost control together</td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="co-ask" hidden>
+<p class="hook">Hold them to the end. Two or three, skip anything already answered.</p>
+<details open><summary>For the recruiter</summary><div><ul>
+<li>Where do you see this role based, and which markets would it focus on day to day?</li>
+<li>How big is the APAC field team now, and how fast is it growing?</li>
+<li>What are the steps after today, and the timeline?</li></ul></div></details>
+<details><summary>For Lindsay</summary><div><ul>
+<li>What would a great first six months look like for this role?</li>
+<li>Where is MEDDPICC adoption today in APAC, and what gets in the way?</li>
+<li>How is enablement measured today, ramp time, win rates, something else?</li>
+<li>What exists already, content platform, certifications, or is much of it a build?</li>
+<li>How do you split global programmes from what APAC adapts locally?</li>
+<li>Rapport, only if natural: you used New Hire Training Program, the same term I used at Cisco, and I worked with Cisco’s RTP team for years</li></ul></div></details>
+<details><summary>For Lidya, informally</summary><div><ul>
+<li>What would help you most from enablement in the first month?</li>
+<li>What do you wish you’d had when you were onboarded?</li></ul></div></details>
+</div>
+
+<div class="sp" id="co-debrief" hidden>
+<p class="hook">Fill this after each round. A few lines is enough.</p>
+<details open><summary>Rounds</summary><div><ul>
+<li>Recruiter call, Nathan Thompson, Mon 14 Dec: <span class="cf">not yet held</span></li>
+<li>Lindsay: not yet</li></ul>
+<p class="lp" style="margin-top:8px">After each call, tell Claude: debrief Cohere, with who, what they asked, what landed, what wobbled, next step.</p></div></details>
+</div>
+<button class="arct" data-co="cohere"></button>
+</section>
+
+<section class="p c4" id="aws" hidden>
+<div class="sub"><button class="stab" data-s="aw-role">Role</button><button class="stab" data-s="aw-bridge">Bridge</button><button class="stab" data-s="aw-why">Why</button><button class="stab" data-s="aw-gap">Gap</button><button class="stab" data-s="aw-ramp">Ramp</button><button class="stab" data-s="aw-90">90</button><button class="stab" data-s="aw-map">Map</button><button class="stab" data-s="aw-terms">Terms</button><button class="stab" data-s="aw-ps">Ps</button><button class="stab" data-s="aw-ask">Ask</button><button class="stab" data-s="aw-debrief">Debrief</button></div>
+<p class="lp hint">Country Partner Leader. Archived, restore it if it comes back. Pick a section above.</p>
+
+<div class="sp" id="aw-role" hidden>
+<p class="hook">Country Partner Leader, owns the partner business for the country.</p>
+<details open><summary>The role</summary><div><table>
+<tr><td>Title</td><td>Country Partner Leader</td></tr>
+<tr><td>Scope</td><td>Philippines, and Thailand per the interview</td></tr>
+<tr><td>Recruiter</td><td>Helen Ren</td></tr>
+<tr><td>Hiring manager</td><td>Sascha Gray, ASEAN Partner Leader</td></tr>
+<tr><td>Referral</td><td>Joline</td></tr>
+<tr><td>Rounds</td><td>Sascha, 5 Nov 2026, Zoom</td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="aw-bridge" hidden>
+<p class="hook">This role is the bridge between partners and AWS.</p>
+<details><summary>Script</summary><div>
+<p>That’s what this role is, <mark>the bridge between our partners and AWS</mark>.</p>
+<p class="lp">If they bite on the decision, end with: it’s the same thing I’d want for partners here, <mark>to feel close to AWS</mark>.</p></div></details>
+<details><summary>Be ready</summary><div><ul>
+<li>Closest to partner work: <button class="go" data-go="aws" data-sub="aw-gap">Gap</button>, then <button class="go" data-go="partner">Partner</button></li></ul></div></details>
+</div>
+
+<div class="sp" id="aw-why" hidden>
+<p class="hook">My career is getting results through people I don’t own. This role is exactly that, with partners.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>Why AWS: Cisco win and loss reviews, offer, breadth, reliability, watched from the other side</li>
+<li>Fit: my journey is people who sell, process, incentives, pipeline, weekly coaching</li>
+<li>Through people I don’t own: clients at TP, vendors, AMs, reseller partners at Cisco</li>
+<li>Mistakes I’ve seen: slacking, inconsistent monitoring, assuming the top performer is fine</li>
+<li>Mine: a top performer I checked on less left, same role</li>
+<li>Close: rhythm catches it early, partners more efficient and effective</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p><b>In short.</b> My career has been about <mark>getting results through people I don’t own</mark>, and this role is exactly that.</p>
+<p>At Cisco, in our how-we-win, how-we-lost reviews, AWS kept coming up for the strength of its offer, its breadth, and its <mark>reputation for reliability</mark>. I watched that from the other side.</p>
+<p>My whole career has been about people who sell. I’ve built the processes they work from, designed how they’re incentivised, prepared their pipeline, and coached them every week. And mostly through people I don’t own. Clients at Teleperformance, and vendors, account managers and reseller partners at Cisco.</p>
+<p>I’ve also seen where it goes wrong. Slacking that goes unnoticed. Monitoring that isn’t consistent. And <mark>assuming the top performer is fine</mark>. I learned that last one first-hand. I build the rhythm now to catch those early, and I’d bring that to partners here, so they sell more efficiently and effectively.</p></div></details>
+<details><summary>If asked</summary><div><ul>
+<li>Formal partner role: no, see Gap, then Partner</li>
+<li>The top performer: full story under Mis, Mistake 2, employer only if asked</li>
+<li>If time is short: cut the win and loss line, keep the mistakes line</li></ul></div></details>
+</div>
+
+<div class="sp" id="aw-gap" hidden>
+<p class="hook">No partner title, but I’ve done the work underneath it.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>No partner title, no AWS motions (co-sell, Marketplace)</li>
+<li>The work underneath: BDRs passed SMB deals straight to resellers</li>
+<li>I onboarded them, showed how leads were gathered, small but quality</li>
+<li>Their feedback: deals too small, Cisco opened larger deals under a set amount</li>
+<li>Vendors across APJC I didn’t employ, QBR and MBR rhythm</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>I haven’t held a partner or channel title, and I haven’t run AWS motions like co-sell or Marketplace. What I have done is <mark>the work underneath them</mark>. At Cisco, my BDRs handed SMB deals straight to reseller partners. I onboarded those partners and walked them through how our leads were gathered, so they’d trust that <mark>a small lead was still a quality lead</mark>. When they told us the deals were too small, <mark>that feedback was the reason Cisco opened up larger deals</mark>, under a set amount, to them. I also ran vendors across APJC that I didn’t employ, through the same QBR and MBR rhythm this role runs on.</p></div></details>
+</div>
+
+<div class="sp" id="aw-ramp" hidden>
+<p class="hook">Right after the gap line, or when asked how I’d start.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>Ramp-up is the AWS side, programs, how co-sell is credited</li>
+<li>Short</li>
+<li>Sit with my PSMs, PDMs and top partners first</li>
+<li>Listen before changing anything</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>Where I’d need to ramp up is the AWS side, the partner programs and how co-sell is credited. I’d expect that to be <mark>short</mark>. I’d start by sitting with the Partner Sales and Development Managers and the top partners in the country, and I’d <mark>listen before changing anything</mark>.</p></div></details>
+</div>
+
+<div class="sp" id="aw-90" hidden>
+<p class="hook">Listen, one view, then a rhythm. Change very little until I’ve seen it all.</p>
+<details><summary>Glanceable</summary><div><ul>
+<li>Bridge: no partner business, worked with resellers through my BDRs</li>
+<li>Gave them feedback, took theirs into my MBRs with country heads and BU leads</li>
+<li><b>30</b>: listen. PSMs, PDMs, AWS account teams, top partners</li>
+<li><b>60</b>: one view. Pipeline by motion, where deals move and stall</li>
+<li><b>90</b>: rhythm. Weekly with my team, MBR and QBR with partners, short list of partners to back first</li></ul></div></details>
+<details><summary>Script</summary><div>
+<p>I haven’t run a partner business, but I’ve worked with partners through my BDRs at Cisco. I gave our resellers feedback, took theirs, and brought it into my MBRs with country heads and business unit leads. So I’d start the same way, <mark>by listening</mark>.</p>
+<p>In the first month, I’d sit with my Partner Sales and Development Managers, the AWS account teams, and the top partners in the country. By the second month, I’d have <mark>one view of the pipeline by motion</mark>, showing where deals move and where they stall. By the third, <mark>a rhythm</mark>. Weekly with my team, MBRs and QBRs with partners, and a short list of partners to back first. I’d change very little until I’d seen it all.</p></div></details>
+</div>
+
+<div class="sp" id="aw-map" hidden>
+<details open><summary>AWS questions</summary><div><table>
+<tr><td>Why AWS, why this role</td><td><button class="go" data-go="aws" data-sub="aw-why">Why</button></td></tr>
+<tr><td>Partner experience</td><td><button class="go" data-go="aws" data-sub="aw-gap">Gap</button>, <button class="go" data-go="partner">Partner</button></td></tr>
+<tr><td>First 90 days</td><td><button class="go" data-go="aws" data-sub="aw-90">90</button></td></tr>
+<tr><td>Everything else</td><td><button class="go" data-go="open">Open</button>, question map</td></tr>
+</table></div></details>
+</div>
+
+<div class="sp" id="aw-terms" hidden>
+<p class="hook">Know them to follow along. Don’t use them as if you ran them. If they use one differently, ask.</p>
 <details><summary>Partner terms</summary><div><table>
 <tr><td>Co-sell</td><td>AWS and partner sellers work the same customer deal together</td></tr>
 <tr><td>AWS Originated</td><td>AWS found the deal and brings a partner in</td></tr>
@@ -244,10 +935,10 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <tr><td>Partner Network</td><td>AWS partner program, with tiers by capability</td></tr>
 <tr><td>Forecast accuracy</td><td>How close the called number lands to the actual</td></tr>
 </table></div></details>
-</section>
+</div>
 
-<section class="p" id="lp" hidden>
-<p class="hook">Pick the story first, then name the principle only if she asks.</p>
+<div class="sp" id="aw-ps" hidden>
+<p class="hook">Pick the story first, then name the principle only if asked.</p>
 <details><summary>By story</summary><div><table>
 <tr><td>Intro decision</td><td>Customer Obsession, Insist on the Highest Standards</td></tr>
 <tr><td>Why role</td><td>Learn and Be Curious, Hire and Develop the Best, Dive Deep, Ownership</td></tr>
@@ -282,341 +973,63 @@ mark{padding:0 3px;border-radius:3px;background:var(--mk);color:inherit;font-wei
 <tr><td>Deliver Results</td><td>Telco, Sales, Leads, Scale</td></tr>
 <tr><td>Earth’s Best Employer</td><td>SuperMan</td></tr>
 </table></div></details>
+</div>
+
+<div class="sp" id="aw-ask" hidden>
+<p class="hook">Hold them to the end. Pick two or three, skip anything already answered.</p>
+<details open><summary>For Sascha</summary><div><ul>
+<li>Which partners matter most in the country right now, and where is the biggest gap?</li>
+<li>What would a great first year look like for the person in this role?</li>
+<li>How is partner performance measured in the country today, and what would you change?</li>
+<li>What makes someone struggle in this role?</li>
+<li>What is the next step after today, and the timeline?</li></ul></div></details>
+</div>
+
+<div class="sp" id="aw-debrief" hidden>
+<details open><summary>Sascha, 5 Nov 2026</summary><div><ul>
+<li>The role also covers Thailand, not the Philippines only</li>
+<li>Hadn’t studied the Philippines partner landscape, couldn’t give a view</li>
+<li>Lesson: research the market and confirm country scope before every round</li></ul></div></details>
+</div>
+<button class="arct" data-co="aws"></button>
 </section>
 
-<section class="p" id="rules" hidden>
-<details><summary>Rules</summary><div><ul>
-<li>Say I, not we</li><li>Start with the conclusion</li><li>STAR every story, unless she steers away</li><li>Answer the actual question, skip the story if it does not fit</li><li>Be honest about what you remember</li><li>Frame impact around the customer</li><li>Hold your questions for the end</li>
-<li><mark>Blue</mark> in a script means lean on that phrase. <span class="cf">Yellow</span> means confirm before saying it</li></ul></div></details>
-<details><summary>Do not say</summary><div><ul>
-<li>That you built the VDC from scratch. Say you shaped it and led the APJC rollout</li>
-<li>That you held a partner or channel role, managed partners, or allocated leads to them. Say BDRs handed SMB deals to reseller partners, bigger deals went to Cisco AMs</li>
-<li>That digital-intent conversion improved. Say you cut the volume and moved agent time to warm leads</li>
-<li>That your Telco director left. Mention taking over Indonesia operations only if asked</li>
-<li>Unexplained acronyms like QD or QSO. Say qualified demand and qualified opportunity</li>
-<li>That you led the sellers throughout. Say you ran them directly through the early launch, then a regional manager took over as it scaled</li>
-<li>A deal size for the first Vietnam sale. Say it closed within the first week or two of launch</li>
-<li>Anything beyond courses and your own tools about AI</li>
-<li>AWS terms as if you ran them. Use them only to follow her</li></ul></div></details>
-</section>
-
-<section class="p" id="numbers" hidden>
-<details><summary>Key figures</summary><div><table>
-<tr><td>Lead response</td><td>35% to 100% inside the set windows, within 6 months of rollout</td></tr>
-<tr><td>Accepted as real opportunity</td><td>About 40% to 73%, target was 60%. Say qualified opportunity in plain words</td></tr>
-<tr><td>Qualified Demand</td><td>19% higher than the year before</td></tr>
-<tr><td>Response windows</td><td>15 minutes, 1 day, 3 business days by lead type</td></tr>
-<tr><td>Hub consolidation</td><td>10 sites to 3 hubs (China, India, Singapore), one vendor, RFP to 12, 3 months to select plus 3 to launch, zero SLA breaches</td></tr>
-<tr><td>Sales teams</td><td>SDR team 10 to 15, BDR team about 10, quarterly pipeline up to USD 50M. Qualified demand to sales 73% average, 79% peak, hold the peak unless asked</td></tr>
-<tr><td>Telco SLAs</td><td>90% answered, 5% abandoned max, 80% in 20 seconds</td></tr>
-<tr><td>Telco team</td><td>50 to 300 people, plus a new site built</td></tr>
-<tr><td>Teleperformance</td><td>$27M TCV, full P&amp;L, 300 to 1,500 FTEs, four new sites</td></tr>
-<tr><td>SuperMan</td><td>Most supervisors became assistant managers and managers, one is a director today</td></tr>
-<tr><td>Insurance lead redesign</td><td>New business 11% to 13%, lead burn around 90% to under 1% within two months, team of 50</td></tr>
-<tr><td>Lead burn</td><td>Leads not contacted within 3 days</td></tr>
-</table></div></details>
-</section>
-
-<section class="p" id="open" hidden>
-<p class="hook">Tap a story name to jump to it.</p>
-<details><summary>Question map</summary><div><table>
-<tr><td>Results from people who don’t report to you</td><td><button class="go" data-go="telco">Telco</button>, <button class="go" data-go="vdc">VDC</button></td></tr>
-<tr><td>First 90 days</td><td><button class="go" data-go="ninety">90</button></td></tr>
-<tr><td>Forecast, and a miss</td><td><button class="go" data-go="sales">Sales</button></td></tr>
-<tr><td>Developing managers</td><td><button class="go" data-go="superman">SuperMan</button>, <button class="go" data-go="mistake" data-sub="mistake2">Mistake 2</button></td></tr>
-<tr><td>Disagreed with leadership</td><td><button class="go" data-go="mistake" data-sub="mistake1">Mistake 1</button></td></tr>
-<tr><td>Problem with several solutions</td><td><button class="go" data-go="hubs">Hubs</button></td></tr>
-<tr><td>Risk, mistake or failure</td><td><button class="go" data-go="mistake" data-sub="mistake1">Mistake 1</button></td></tr>
-<tr><td>Took the lead on a project</td><td><button class="go" data-go="vdc">VDC</button></td></tr>
-<tr><td>Motivate a group, collaboration</td><td><button class="go" data-go="telco">Telco</button>, <button class="go" data-go="vdc">VDC</button></td></tr>
-<tr><td>Data to change direction</td><td><button class="go" data-go="vdc">VDC</button>, <button class="go" data-go="vdce">VDCE</button></td></tr>
-<tr><td>Customer focus, high standards</td><td><button class="go" data-go="intro">Intro decision</button>, <button class="go" data-go="hubs">Hubs</button></td></tr>
-<tr><td>Why AWS, why this role</td><td><button class="go" data-go="why">Why</button></td></tr>
-<tr><td>Partner experience</td><td><button class="go" data-go="gap" data-sub="gappartner">Gap</button>, <button class="go" data-go="partner">Partner</button></td></tr>
-<tr><td>Time since December</td><td><button class="go" data-go="gap" data-sub="gapdec">Gap</button></td></tr>
-</table></div></details>
-<details><summary>Still open</summary><div><ul>
-<li><span class="cf">Mistake 2</span>, decide which role and when</li>
-<li>Scale and Leads, drafted from the CV, add your own detail later</li>
-<li>Mock by voice, tonight</li></ul></div></details>
-</section>
-
-<section class="p c1" id="vdc" hidden>
-<p class="hook">Thousands of unworked leads became a tiered process. Response went 35% to 100%, accepted opportunities about 40% to 73% against a 60% target.</p>
-<p class="lp">Dive Deep, Have Backbone, Earn Trust, Invent and Simplify</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: thousands of leads, unworkable, lost on first call, Marketing complaining</li>
-<li>Easy route with my director: cut people, so much waste</li>
-<li><b>Task</b>: get every lead worked and stop losing customers on the first call</li>
-<li><b>Action</b><ul>
-<li>Dug in: the problem was the leads, not headcount</li>
-<li>Raised to director, same pattern in other regions</li>
-<li>Analytics swimlanes, my regional evidence, filter in the middle</li>
-<li>Mine: window approach, handover rules, channel mix with EMEA and AMER</li>
-<li>Rollout across APJC, heads and country leaders, extra work for them</li>
-<li>15 min to 3 days by lead type, call, email, SMS</li></ul></li>
-<li><b>Result</b>: 100% in 6 months, about 40% to 73%, complaints stopped</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I turned thousands of unworked leads into a tiered process. Response went <mark>from 35% to 100%</mark> inside the set windows, and leads accepted as real opportunities went <mark>from about 40% to 73%</mark>, against a target of 60%.</p>
-<p><b>Situation.</b> At Cisco APJC my team was handed thousands of leads from Marketing that couldn’t all be worked. We were losing customers on the first call, and Marketing kept saying leads weren’t handled. <mark>The easy route</mark>, when I discussed it with my director, <mark>was to cut people</mark>, because there was so much waste in resources.</p>
-<p><b>Task.</b> I needed every lead worked and no more customers lost on that first call.</p>
-<p><b>Action.</b> When we dug into the issues, <mark>the problem was the leads, not the headcount</mark>. My director found the same pattern in other regions. I gave Analytics the regional evidence, they identified the lead swimlanes, and I pushed for a filter in the middle.</p>
-<p>My part was the response-window approach, with Analytics setting the time values, the handover rules, and the channel mix, which I built with my EMEA and AMER counterparts. Then I shaped and led the APJC rollout, talking to business heads and country leaders first because it added work for them. Windows ran from 15 minutes to three business days by lead type, using calls, email, and SMS.</p>
-<p><b>Result.</b> Within six months every lead was worked inside its window, accepted opportunities went from about 40% to 73%, and Marketing stopped complaining.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Data to change direction: open with the easy route, cut people, then what the data showed</li>
-<li>Collaboration: the channel mix workshop with EMEA and AMER</li></ul></div></details>
-</section>
-
-<section class="p c1" id="vdce" hidden>
-<p class="hook">I defined what every lead had to carry before handover, then ran a monthly review showing how campaigns actually converted.</p>
-<p class="lp">Dive Deep, Insist on the Highest Standards, Frugality, Earn Trust</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: no checklist, manual handoffs</li>
-<li><b>Task</b>: make handoffs consistent and show Marketing what actually converts</li>
-<li><b>Action</b><ul>
-<li>Standards: date (sets priority), source, history, size, target market, what the customer saw</li>
-<li>Ticket flow with completion commitments</li>
-<li>Monthly heads review, conversion not impressions, budget can move before quarter end</li>
-<li>Wake-up: digital-intent leads not converting</li>
-<li>Cut volume, agents to warm leads, clearer vendor briefs, event changes</li></ul></li>
-<li><b>Result</b>: Qualified Demand up 19%</li>
-<li>Lesson: reduce waste</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I defined what every lead had to carry before Marketing handed it over, then set up a monthly review that showed Marketing <mark>how their campaigns actually converted</mark>.</p>
-<p><b>Situation.</b> After the VDC went live there was still no clear checklist of what to submit or where to send it, so handoffs were manual.</p>
-<p><b>Task.</b> I needed to make the handoffs consistent and show Marketing what actually converted.</p>
-<p><b>Action.</b> I set standards for what Marketing had to capture during the event, such as when the lead was gathered, where it came from, its history, and what the customer had seen. I built a ticket process with completion commitments.</p>
-<p>I also ran a monthly review with the heads, showing <mark>conversion instead of engagements and impressions</mark>. It showed digital-intent leads, like event business cards and freebie sign-ups, weren’t converting however we reached them. We cut how many we pursued, moved agent time to warm leads, briefed vendors more clearly, and changed how events collected contacts.</p>
-<p><b>Result.</b> In the year I remember best, <mark>Qualified Demand was 19% higher</mark> than the year before. What I took away is to reduce waste so effort goes where it matters.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>The cut: not mine alone, budgets moved, consistent figures were their reference, contract agents became permanent</li>
-<li>The cost: lower but better volume, new problem is better warm engagements</li></ul></div></details>
-</section>
-
-<section class="p c1" id="hiring" hidden>
-<p class="hook">I opened a sales-only hiring requirement to anyone who could express themselves on the phone, and a seller with a hospitality background closed the first deal in Vietnam within the first week or two.</p>
-<p class="lp">Have Backbone, Bias for Action, Hire and Develop the Best, Customer Obsession</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: Singapore sales team, ASEAN, NZ, JP, KR, initial VDC launch</li>
-<li>Constraint: vendor wanted sales-only, premium showcase, good intent, visa issues for Vietnamese locals</li>
-<li><b>Task</b>: staff the new team with strong sellers</li>
-<li><b>Action</b><ul>
-<li>Weeks with no candidate, I opened the criteria, sales experience optional, phone interview expression</li>
-<li>Why she fit: hospitality, many campaigns, captures attention, right questions, does not rush</li>
-<li>Teach technique and tracking later</li></ul></li>
-<li><b>Result</b>: first Vietnam deal, week one or two</li>
-<li>Ripple: vendor opened up, wider pool</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I opened a sales-only hiring requirement to anyone who could express themselves well on a phone interview, and a seller with a hospitality background <mark>closed the first deal in Vietnam</mark> within the first week or two of launch.</p>
-<p><b>Situation.</b> When we launched the VDC, the first sales team sat in Singapore and covered ASEAN, New Zealand, Japan and Korea. The vendor required sales experience for every seller. They had good intent, but they had a real recruiting problem, including visa issues for Vietnamese candidates working in Singapore.</p>
-<p><b>Task.</b> I needed to staff the new team with strong sellers.</p>
-<p><b>Action.</b> After weeks without a good candidate, I offered to open the criteria. <mark>Sales experience became optional.</mark> What mattered was whether someone could express themselves on a phone interview.</p>
-<p>That is how I ended up with a Vietnamese seller with a hospitality background. She had handled different campaigns and knew how to capture a customer’s attention. Sales technique and tracking could be taught later. She asked the right questions and did not rush, which the ASEAN market needs.</p>
-<p><b>Result.</b> She closed the first deal in Vietnam within the first week or two of launch. After that, <mark>the vendor was open to different backgrounds</mark>, and we got a wider pool and people with different exposures to learn from.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Deal size: <span class="cf">not remembered, do not quote one</span></li>
-<li>Why it matters here: I challenged a vendor’s requirement respectfully, offered a fix, and they changed how they hired</li></ul></div></details>
-</section>
-
-<section class="p c1" id="sales" hidden>
-<p class="hook">I ran the sellers directly through the early launch, set quota and forecast every quarter, and qualified demand to sales averaged 73%.</p>
-<p class="lp">Deliver Results, Dive Deep, Earn Trust, Ownership</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: ran sellers directly through the early launch, regional manager took over at scale</li>
-<li>SDR: level 1, 10 to 15, cleaned VDC leads, first contact, right channel</li>
-<li>BDR: about 10, validated leads, close. SMB deals to SMB resellers, bigger deals to Cisco AMs</li>
-<li>Pipeline: quarterly, up to USD 50M</li>
-<li><b>Task</b>: set quota and forecast every quarter</li>
-<li><b>Action</b><ul>
-<li>Quota: BDR headcount, year over year, events, seasonality, low H1, high H2</li>
-<li>Work back from target through conversion rates</li>
-<li>Weekly commit, best case, upside. Tighter for some, even daily</li>
-<li>Track through the quarter, catch a slow one early</li>
-<li>Reseller feedback both ways, into my MBRs with country heads and BU leads</li>
-<li>Shortfall: flagged early, or an over-confident commit, squeeze elsewhere</li></ul></li>
-<li><b>Result</b>: 73% average, no big miss left unrecovered by quarter end</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I ran the sellers directly through the early launch, set quota and forecast every quarter, and <mark>qualified demand to sales averaged 73%</mark>.</p>
-<p><b>Situation.</b> I ran the sellers directly through the early launch, and a regional manager took over as it scaled. SDRs, a team of 10 to 15, were level one. They took the leads the VDC process had cleaned up and made first contact on whichever channel fit. BDRs, about 10, received validated leads and closed them. <mark>SMB deals went straight to our SMB reseller partners</mark>, and bigger deals went to the Cisco account managers. The quarterly pipeline ran up to USD 50M.</p>
-<p><b>Task.</b> I set quota and forecast every quarter.</p>
-<p><b>Action.</b> <mark>I started from the target and worked backwards.</mark> We set quota from BDR headcount, year over year, upcoming events and seasonality, since our first half ran lower than the second. Then I worked back through our conversion rates to see what pipeline we needed. Every week, each BDR called their deals as <mark>commit, best case or upside</mark>. For some it was daily. That commit was what went to leadership, and I tracked progress through the quarter so a slow one showed early.</p>
-<p>I also gave our resellers feedback, took theirs, and brought it into my MBRs with country heads and business unit leads.</p>
-<p>When we fell short, it was usually something I’d flagged early, like a rep dealing with a family issue, or an over-confident commit. Either way, we looked for where else in the pipeline to squeeze.</p>
-<p><b>Result.</b> Qualified demand to sales averaged 73%, and <mark>I don’t recall a big miss we didn’t recover</mark> before quarter end.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Coverage ratio: rarely used it, say so</li>
-<li>The 79% peak: likely good launch timing, do not oversell it</li>
-<li>Biggest miss: <span class="cf">say I don’t recall one we didn’t recover, not never</span></li>
-<li>Events slipping: at most moved to the next month</li></ul></div></details>
-</section>
-
-<section class="p c1" id="hubs" hidden>
-<p class="hook">I took ten fragmented sites down to three hubs with one vendor and zero SLA breaches through cutover, and sales never stopped.</p>
-<p class="lp">Customer Obsession, Dive Deep, Frugality, Ownership, Insist on the Highest Standards, Earn Trust</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: uneven teams in almost every APJC country, little coordination</li>
-<li><b>Task</b>: coordination, efficiency, budget, sales still running</li>
-<li><b>Action</b><ul>
-<li>Diagnose: Six Sigma, conversion by country, trim China and India first, smaller countries cover each other</li>
-<li>Redesign: keep India, China and Singapore, leader budgets for it, dashboards, tools, swimlanes</li>
-<li>Vendor: easy way was keep existing, workshops pointed to one, RFP to 12, evaluation and site visits, 3 months to select, 3 to launch</li>
-<li>Singapore: skeptical on cost, vendor won me on languages and premium brand</li>
-<li>Sales kept running: categorise and prioritise, marketers and country heads in early, targets held, daily tracking</li>
-<li>Pushback: existing agents, firm and fair, performers offered the move</li>
-<li>Near miss: vendor wanted own sites, higher charge, more control. Cisco sites, sellers feel Cisco</li></ul></li>
-<li><b>Result</b>: 10 to 3, one vendor, zero SLA breaches</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I took <mark>ten fragmented sites down to three hubs</mark> in China, India and Singapore, with one vendor and <mark>zero SLA breaches</mark> through cutover, while sales kept running.</p>
-<p><b>Situation.</b> I inherited marketing call centre teams in almost every APJC country, uneven in size and barely coordinated.</p>
-<p><b>Task.</b> My job was to improve coordination, efficiency and budget use without stopping sales.</p>
-<p><b>Action.</b> I used Six Sigma tools to see which countries converted and what headcount was sustainable. I trimmed the overstaffed sites first, China and India, and had the smaller countries cover each other. Then I proposed keeping India, China and Singapore as hubs. My leader budgeted for it, along with new dashboards, tools and swimlanes.</p>
-<p>The easy option was to keep the existing vendors. But our workshops kept showing that <mark>one vendor would make the experience far more consistent</mark>. I sent an RFP to 12 vendors and led the regional evaluation and site visits. Selection took three months and the launch another three. I was skeptical about Singapore because of cost, but the winning vendor showed a compelling way to run all the languages there while keeping Cisco a premium brand.</p>
-<p>Sales could not pause. I categorised and prioritised leads, brought the marketers and country heads in early, held targets steady, and tracked results daily. The hardest part was the existing agents. I was firm and fair, and the performers were offered a move to the new vendor.</p>
-<p>The near miss was the vendor wanting to run the hubs in their own sites. That meant a higher charge and much more control on their side. I chose Cisco sites, because I wanted the sellers to <mark>feel they were Cisco</mark>, close to the experts in sales, marketing and engineering, and to leadership every day. So the centres sat in Cisco sites, on Cisco tools, with Cisco people, co-trained by Cisco experts.</p>
-<p><b>Result.</b> Ten sites became three hubs, with one vendor and zero SLA breaches through cutover.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Why not keep the existing vendors: easy, but workshops showed one vendor gave a more consistent experience</li>
-<li>One vendor beyond the three hubs: yes, across the hubs and across regions</li>
-<li>Full near miss answer: Int tab, If she bites</li></ul></div></details>
-</section>
-
-<section class="p c1" id="partner" hidden>
-<p class="hook">No partner title. The closest was the SMB reseller partners my BDRs handed deals to at Cisco.</p>
-<p class="lp">Earn Trust, Customer Obsession. Honest, do not stretch it</p>
-<details><summary>Glanceable</summary><div><ul>
-<li>BDRs: SMB deals straight to SMB reseller partners, bigger deals to Cisco AMs</li>
-<li>Resellers only, no SIs</li>
-<li>Onboarded the SMB partners to the VDC setup, how leads were gathered, small but quality</li>
-<li>Feedback both ways, theirs into my MBRs with country heads and BU leads</li>
-<li>Their feedback: deals too small, Cisco opened larger deals under a set amount</li>
-<li>Also: faster, clearer handover, consistency both sides</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p>I haven’t held a partner title. The closest was at Cisco. My BDRs handed SMB deals straight to SMB reseller partners, and bigger deals went to the Cisco account managers. I onboarded those SMB partners to the VDC setup and walked them through how our leads were gathered, to <mark>earn their trust that the leads were smaller but quality</mark>. I gave them feedback and took theirs into my MBRs with country heads and business unit leads. Their biggest point was that the deals were too small, and <mark>that became the reason Cisco opened up larger deals</mark>, under a set amount, to partners.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Did you manage partners or allocate leads? No. AMs had their assigned partners. I worked with the resellers on the SMB path</li>
-<li>Other changes from feedback: none I remember beyond faster, clearer handovers</li></ul></div></details>
-</section>
-
-<section class="p c2" id="telco" hidden>
-<p class="hook">A failing 24/7 telco account, turned around. The client asked me to build a new site within six months and the team grew from 50 to 300.</p>
-<p class="lp">Customer Obsession, Bias for Action, Dive Deep, Have Backbone, Deliver Results</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: day 2, 8am, agents stopped taking calls, CEO on site</li>
-<li>Day 1: SLAs just short, missed every month, no alarm until the client was unhappy</li>
-<li>Real issues: facilities, unclear measures, no incentives</li>
-<li><b>Task</b>: get agents back on the phones and turn it around</li>
-<li><b>Action</b><ul>
-<li>Split: CEO to client CEO, me to client manager and agents</li>
-<li>Mid-day update, regular updates committed</li>
-<li>Used being new, chance to deliver by a committed timeframe, no change then we gather again</li>
-<li>Theirs to own, managers of their own time, esp. the vocal ones</li>
-<li>Realistic SLAs, trackers, dashboards, pushed back on targets</li>
-<li>90% answered, 5% abandoned max, 80/20</li>
-<li>Taught rostering and call swings</li>
-<li>Quality score aligned to CSAT and NPS</li></ul></li>
-<li><b>Result</b>: failing to passing, new site, 50 to 300, client reference</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I took over a failing 24/7 telco account on a day agents stopped taking calls, and we turned it around. Within six months <mark>the client asked me to help build a new site</mark>, and the team grew <mark>from 50 to 300</mark>.</p>
-<p><b>Situation.</b> On my second day, with my CEO on site, agents gathered at 8am and stopped picking up. The day before, I’d seen SLAs were just short of target and missed every month, so nothing had set off an alarm until the client got unhappy. The agents had real issues that had built up, basic facilities, unclear performance measures, and no incentives.</p>
-<p><b>Task.</b> I had to get agents back on the phones and turn the account around.</p>
-<p><b>Action.</b> My CEO took the client’s CEO. I took the client’s manager and the agents. By mid-day I’d updated both and committed to regular updates. I <mark>used being new to ask the agents for a chance</mark> to deliver what I’d promised by a committed timeframe, and if they saw no change, we would gather again. I talked to them like <mark>managers of their own time</mark>, especially the vocal ones, and made it theirs to own and fix too.</p>
-<p>With the client’s manager I set realistic SLAs, trackers and dashboards, and pushed back on unreasonable targets. We tracked 90% answered, no more than 5% abandoned, and 80% answered in 20 seconds. I showed the team how to roster and swing calls until they could run it themselves, and realigned the quality score to how customers measure us.</p>
-<p><b>Result.</b> The mood moved from problem-finding to solution-making in days. The account went from failing to passing, and the client now uses us as a turnaround reference.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Results from people who don’t report to you: the client side, their manager, their sponsorship of incentives</li>
-<li>Motivating the group: used being new, committed timeframe, made it theirs to own</li>
-<li>The lesson side of this account: Mis, Mistake 1</li></ul></div></details>
-</section>
-
-<section class="p c2" id="scale" hidden>
-<p class="hook">I launched contact centre sites in four cities from scratch and grew the workforce from 300 to 1,500 while holding SLA and quality.</p>
-<p class="lp">Think Big, Deliver Results, Insist on the Highest Standards, Hire and Develop the Best</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: $27M TCV, full P&amp;L, four sites from scratch, Jakarta, Bandung, Hanoi, Ho Chi Minh City</li>
-<li><b>Task</b>: launch each site and grow while holding SLA and quality</li>
-<li><b>Action</b><ul>
-<li>Before each go-live: plan, resources, procurement, facilities, telco, training</li>
-<li>Service transition: incident handling, escalation standards</li>
-<li>People side: hiring, job descriptions, onboarding, curriculum, offboarding, House Rules</li>
-<li>Same quality standards across every site, audit-ready</li></ul></li>
-<li><b>Result</b>: 300 to 1,500 across Singapore and Indonesia, SLA and quality held</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I launched contact centre sites in <mark>four cities from scratch</mark> and grew the workforce <mark>from 300 to 1,500</mark> across Singapore and Indonesia, while holding SLA and quality.</p>
-<p><b>Situation.</b> I owned a $27M portfolio with full P&amp;L, and four sites to launch from scratch, Jakarta, Bandung, Hanoi and Ho Chi Minh City.</p>
-<p><b>Task.</b> I had to launch each site and grow the workforce while holding SLA and quality.</p>
-<p><b>Action.</b> For each site I planned the launch, allocated resources, and lined up facilities, telco, procurement and training ahead of go-live. I set service transition standards for incident handling and escalation, and built the people side, from hiring and job descriptions to onboarding, curriculum, offboarding and House Rules. The same quality standards ran across all sites so each one was audit-ready.</p>
-<p><b>Result.</b> The workforce grew from 300 to 1,500, and SLA and quality held.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Do not mix with Telco, that team grew from 50 to 300 on one account</li>
-<li>Developing the leaders through the growth: SuperMan</li></ul></div></details>
-</section>
-
-<section class="p c2" id="superman" hidden>
-<p class="hook">Good leaders were leaving with nowhere to go. I built Super-Man Development, and most of them moved up. One is a director today.</p>
-<p class="lp">Hire and Develop the Best, Strive to be Earth’s Best Employer, Earn Trust</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: TP, a handful of managers, many supervisors, potential, nowhere to go</li>
-<li>Attrition, low engagement, managers closer to the client than to TP</li>
-<li><b>Task</b>: give them a path and a reason to stay</li>
-<li><b>Action</b>: Super-Man, SUPERvisors and MANagers<ul>
-<li>Excel, PowerPoint, communication, handling stress</li>
-<li>Sessions with Finance and IT, see how the business runs</li>
-<li>Open to anyone who raised a hand from other teams</li></ul></li>
-<li><b>Result</b>: most supervisors became assistant managers and managers, one a director today running special accounts</li>
-<li>Ran it again at A&amp;G: smaller team, same concept, monthly, AI added to the discussions</li>
-<li>Thread: people perform when they feel they belong</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I built a development programme because <mark>good leaders were leaving for lack of a path</mark>. Most of them moved up, and <mark>one is a director today</mark>.</p>
-<p><b>Situation.</b> At Teleperformance I led a handful of managers and a lot more supervisors, with real potential and nowhere to go. We had attrition, and some managers <mark>identified more with the client than with TP</mark>.</p>
-<p><b>Task.</b> I needed to give them a path, and a reason to feel part of TP.</p>
-<p><b>Action.</b> I created <mark>Super-Man Development, for SUPERvisors and MANagers</mark>. It covered the basics like Excel and PowerPoint, plus communication and handling stress. It also included sessions with Finance and IT, so they could see how the rest of the business runs. Anyone from other teams who raised their hand was welcome too.</p>
-<p><b>Result.</b> Most of the supervisors went on to become assistant managers and managers. One of them is a director today, running special accounts. <mark>I ran it again at Auto and General</mark> for a smaller team, monthly through my contract, with almost the same sessions plus how AI fits into the work.</p></div></details>
-<details><summary>Be ready</summary><div><ul>
-<li>Developing PSMs and PDMs: same idea, a path, exposure to the business, check in on the best too (Mistake 2)</li>
-<li>Attrition: it was the trigger, no figure remembered, do not quote one</li>
-<li>AI in the A&amp;G sessions: discussion topic only, nothing more</li></ul></div></details>
-</section>
-
-<section class="p c3" id="leads" hidden>
-<p class="hook">I redesigned lead handling in a regulated insurance contact centre. New business went from 11% to 13% and lead burn from around 90% to under 1% within two months.</p>
-<p class="lp">Dive Deep, Invent and Simplify, Ownership, Deliver Results</p>
-<details><summary>Glanceable</summary><div><ul>
-<li><b>Situation</b>: team of 50, half Sales, half Aftersales, I owned both, cold leads were where effort was lost</li>
-<li><b>Task</b>: lift new business and stop leads going to waste</li>
-<li><b>Action</b><ul>
-<li>Redesigned cold lead handling, launched a dedicated Winback team</li>
-<li>Tiered commission across Hot, Warm and Cold</li>
-<li>Real-time dashboard, Lean Six Sigma, same-day visibility</li></ul></li>
-<li><b>Result</b>: 11% to 13%, lead burn around 90% to under 1% in two months</li></ul></div></details>
-<details><summary>Script</summary><div>
-<p><b>In short.</b> I redesigned how leads were handled in a regulated insurance contact centre. New business conversion went <mark>from 11% to 13%</mark>, and lead burn <mark>from around 90% to under 1%</mark> within two months.</p>
-<p><b>Situation.</b> I owned a team of 50, half Sales and half Aftersales. Cold leads were where effort was being lost.</p>
-<p><b>Task.</b> I needed to lift new business conversion and stop leads going to waste.</p>
-<p><b>Action.</b> I redesigned how they were handled and launched a dedicated Winback team to recover them. I built a tiered commission framework across Hot, Warm and Cold leads so sellers had a reason to prioritise the right ones. And I built a real-time dashboard using Lean Six Sigma methods so leadership could see pipeline health, seller performance and conversion the same day.</p>
-<p><b>Result.</b> New business conversion went from 11% to 13%, and lead burn, leads not contacted within three days, fell from around 90% to under 1% within two months.</p></div></details>
-<details><summary>If asked</summary><div><ul>
-<li>Scale: monthly targets of $1 to 1.5M new business and about $2M renewals, within a $40M annual book</li></ul></div></details>
+<section class="p c4" id="arc" hidden>
+<p class="hook">Archived companies. Tap one to open it, then restore it at the bottom if it comes back.</p>
+<div class="arcl" id="arclist"></div>
 </section>
 </main>
 <script>
 (function(){
 'use strict';
-var KEY='lfg-state-v3',cur='';
-var state={tab:'intro',sub:{},scroll:{},open:{}};
+var KEY='lfg-state-v4',cur='';
+var state={tab:'intro',sub:{},scroll:{},open:{},arc:{}};
 try{
   var saved=JSON.parse(localStorage.getItem(KEY));
   if(saved&&typeof saved==='object'){
-    state.tab=saved.tab||state.tab;state.sub=saved.sub||{};state.scroll=saved.scroll||{};state.open=saved.open||{};
+    state.tab=saved.tab||state.tab;state.sub=saved.sub||{};state.scroll=saved.scroll||{};state.open=saved.open||{};state.arc=saved.arc||{};
   }
 }catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function all(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
 
 var tabs=all('.tab'),panels=all('.p'),rows=all('.row');
+var coTabs=all('.tab[data-co]'),arcTab=document.getElementById('arctab'),arcList=document.getElementById('arclist');
 var bar=document.createElement('div'),thumb=document.createElement('div');
 bar.className='bar';bar.appendChild(thumb);document.body.appendChild(bar);
 
+function coBtn(id){for(var i=0;i<coTabs.length;i++)if(coTabs[i].dataset.t===id)return coTabs[i];return null}
+function isArc(id){var b=coBtn(id);if(!b)return false;return (id in state.arc)?!!state.arc[id]:b.dataset.arc==='1'}
+function renderArc(){
+  var names=[];
+  coTabs.forEach(function(b){var a=isArc(b.dataset.t);b.hidden=a;if(a)names.push(b)});
+  arcTab.textContent='Arc'+(names.length?' '+names.length:'');
+  arcList.innerHTML='';
+  if(!names.length){var p=document.createElement('p');p.className='lp';p.textContent='Nothing archived.';arcList.appendChild(p)}
+  names.forEach(function(b){var g=document.createElement('button');g.className='go';g.dataset.go=b.dataset.t;g.textContent=b.textContent;arcList.appendChild(g)});
+  all('.arct').forEach(function(x){x.textContent=isArc(x.dataset.co)?'Restore this company to the row':'Archive this company'});
+  rows.forEach(fade);
+}
 function updateBar(){
   var H=document.documentElement.scrollHeight,V=window.innerHeight;
   if(H<=V+2){bar.style.display='none';return}
@@ -639,7 +1052,8 @@ function center(btn){
 function showTab(id){
   if(!document.getElementById(id))id='intro';
   keep();cur=id;state.tab=id;
-  tabs.forEach(function(b){var on=b.dataset.t===id;b.setAttribute('aria-selected',on);if(on)center(b)});
+  var viaArc=!!coBtn(id)&&isArc(id);
+  tabs.forEach(function(b){var on=b.dataset.t===id||(viaArc&&b===arcTab);b.setAttribute('aria-selected',on);if(on&&!b.hidden)center(b)});
   panels.forEach(function(p){p.hidden=p.id!==id});
   save();restore();
 }
@@ -669,11 +1083,21 @@ panels.forEach(function(p){
 
 tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t)})});
 all('.stab').forEach(function(b){b.addEventListener('click',function(){showSub(b.closest('.p'),b.dataset.s,true)})});
-all('.go').forEach(function(b){b.addEventListener('click',function(){
-  var sec=document.getElementById(b.dataset.go);
-  if(b.dataset.sub&&sec){keep();state.sub[sec.id]=b.dataset.sub;showSub(sec,b.dataset.sub,false)}
-  showTab(b.dataset.go);
-})});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.go');
+  if(b){
+    var sec=document.getElementById(b.dataset.go);
+    if(b.dataset.sub&&sec){keep();state.sub[sec.id]=b.dataset.sub;showSub(sec,b.dataset.sub,false)}
+    showTab(b.dataset.go);
+    return;
+  }
+  var a=e.target.closest('.arct');
+  if(a){
+    var id=a.dataset.co;
+    state.arc[id]=isArc(id)?0:1;
+    save();renderArc();showTab(id);
+  }
+});
 rows.forEach(function(r){r.addEventListener('scroll',function(){fade(r)},{passive:true});fade(r)});
 
 var timer;
@@ -683,9 +1107,14 @@ window.addEventListener('pagehide',keep);
 document.addEventListener('visibilitychange',function(){if(document.hidden)keep()});
 if(window.ResizeObserver)new ResizeObserver(updateBar).observe(document.body);
 
+renderArc();
 showTab(state.tab);
 requestAnimationFrame(function(){requestAnimationFrame(restore)});
 })();
+</script>
+<script>
+/* Offline: on GitHub, sw.js beside this file saves the page on the phone. Does nothing where service workers are not allowed. */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}}catch(e){}
 </script>
 </body>
 </html>
